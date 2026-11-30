@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geschichte und Glühwein</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: Lernbuch fürs iPad – oben Route + Orga, dann Stationen als Karten in Gehreihenfolge, unten Spickzettel. */
+:root{
+  --bg:#f6f3f1; --surface:#ffffff; --fg:#231c1d; --muted:#6b5f60; --line:#e3dad7;
+  --wine:#8a1f33; --wine-soft:#f6e4e7; --green:#2f6b4f; --green-soft:#e2efe8; --warn:#9a5b00; --warn-soft:#fdf0d9;
+  --display:"Fraunces", Georgia, serif; --body:"Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1b1617; --surface:#251e20; --fg:#f2eaea; --muted:#b5a7a8; --line:#3b3133;
+  --wine:#e07a8c; --wine-soft:#3a2026; --green:#7fc4a2; --green-soft:#1e3329; --warn:#f0b65a; --warn-soft:#3a2c14; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1b1617; --surface:#251e20; --fg:#f2eaea; --muted:#b5a7a8; --line:#3b3133;
+  --wine:#e07a8c; --wine-soft:#3a2026; --green:#7fc4a2; --green-soft:#1e3329; --warn:#f0b65a; --warn-soft:#3a2c14; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:18px;line-height:1.55}
+.wrap{max-width:920px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px;display:grid;gap:28px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,2.9rem);color:var(--wine)}
+h2{font-size:1.6rem}
+h3{font-size:1.25rem}
+p{margin:0}
+.lead{color:var(--muted);max-width:62ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:8px;display:flex;gap:8px;overflow-x:auto}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav a{flex:none;text-decoration:none;color:var(--fg);font-weight:600;font-size:.95rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+nav a:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
+.route{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;font-weight:600}
+.route span{background:var(--surface);border:1px solid var(--line);padding:4px 10px;border-radius:6px}
+.route i{color:var(--muted);font-style:normal}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:12px}
+.orga{background:var(--green-soft);border-color:transparent}
+.orga h2{color:var(--green)}
+ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.station{display:grid;gap:14px;scroll-margin-top:72px}
+.st-head{display:flex;gap:14px;align-items:baseline}
+.num{font-family:var(--display);font-size:2.2rem;color:var(--wine);font-weight:700;line-height:1;min-width:1.4em}
+.where{color:var(--muted);font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags b{font-weight:600;font-size:.85rem;letter-spacing:.02em;background:var(--wine-soft);color:var(--wine);padding:3px 10px;border-radius:999px}
+dl{margin:0;display:grid;gap:10px}
+dt{font-weight:700}
+dd{margin:0}
+.gw{background:var(--wine-soft);border-radius:12px;padding:16px;display:grid;gap:8px}
+.gw h4{margin:0;font-family:var(--display);color:var(--wine);font-size:1.1rem}
+.check{background:var(--warn-soft);border-radius:12px;padding:14px 16px;display:grid;gap:6px}
+.check strong{color:var(--warn)}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.pic{display:grid;gap:2px;text-decoration:none;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.pic span{font-weight:600}
+.pic small{color:var(--muted);font-size:.8rem}
+.pic:hover{border-color:var(--wine)}
+.picw{display:grid;gap:4px}
+.src{font-size:.8rem;color:var(--muted);padding-left:12px}
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;white-space:nowrap;color:var(--wine)}
+.tbl{overflow-x:auto}
+.mine{border-left:4px solid var(--wine);padding:4px 0 4px 14px;display:grid;gap:8px}
+.mine h4{margin:0;font-family:var(--display);color:var(--wine);font-size:1.1rem}
+.mine .bk{color:var(--muted);font-size:.85rem;font-weight:600}
+.warn{color:var(--warn);font-weight:700}
+.foot{color:var(--muted);font-size:.85rem}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+.tts-btn{font:inherit;font-weight:600;font-size:.9rem;display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--wine);background:var(--wine-soft);border:1px solid transparent;border-radius:999px;padding:6px 14px;justify-self:start;min-height:40px}
+.tts-btn:hover{border-color:var(--wine)}
+.tts-btn:focus-visible,.player button:focus-visible,.player select:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
+.tts-btn.on{background:var(--wine);color:var(--surface)}
+.tts-now{outline:3px solid var(--warn);outline-offset:3px;border-radius:4px;background:var(--warn-soft)}
+.player{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));display:none}
+.player.show{display:block}
+.player .in{max-width:920px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.player .lbl{flex:1 1 200px;font-weight:600;font-size:.95rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player button,.player select{font:inherit;font-size:.95rem;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.player select{max-width:12em}
+.tts-note{color:var(--muted);font-size:.85rem}
+body.playing .wrap{padding-bottom:140px}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header style="display:grid;gap:10px">
+    <h1>Geschichte und Glühwein</h1>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button class="tts-btn" id="tts-all" type="button">▶ Ganze Seite vorlesen</button><span class="tts-note" id="tts-hint">Jeder Abschnitt hat auch einen eigenen Vorlese-Knopf.</span></div>
+    <p class="lead">Stadtführung Neuss, ca. 90 Minuten, nach dem Erfahrungsbericht einer Kollegin. Sieben Halte, drei Glühwein-Episoden, am Ende Punsch an der Glühweinpyramide. Die Bilder sind frei lizenziert (Wikimedia Commons).</p>
+    <div class="check" style="background:var(--green-soft)"><strong style="color:var(--green)">Bilder aufs iPad und in Book Creator</strong>
+      <p>1. Ein Bild antippen. Es öffnet sich direkt als Bild in einem neuen Tab.<br>2. Lange auf das Bild drücken und „Zu Fotos hinzufügen“ wählen.<br>3. In Book Creator auf „+“ tippen, dann „Fotos“, und das Bild einfügen.<br>„Quelle“ führt zur Lizenzseite, falls du Urheber und Lizenz im Buch angeben willst.</p></div>
+  </header>
+
+  <nav aria-label="Stationen">
+    <a href="#orga">Orga</a><a href="#s1">1 Obertor</a><a href="#s2">2 Rottelsgasse</a><a href="#s3">3 Michaelstr.</a><a href="#s4">4 Clarissenstr.</a><a href="#s5">5 Markt</a><a href="#s6">6 Zeughaus</a><a href="#s7">7 Münster</a><a href="#ende">Abschluss</a><a href="#spick">Spickzettel</a>
+  </nav>
+
+  <section class="box">
+    <h2>Route</h2>
+    <div class="route">
+      <span>Obertor</span><i>→</i><span>Oberstraße</span><i>→</i><span>Rottelsgasse</span><i>→</i><span>Mühlenstraße</span><i>→</i><span>Michaelstraße</span><i>→</i><span>Clarissenstraße</span><i>→</i><span>Oberstraße</span><i>→</i><span>Marktplatz</span><i>→</i><span>Freithof am Zeughaus</span><i>→</i><span>Freithof Höhe Münster</span><i>→</i><span>Münsterplatz</span>
+    </div>
+    <p class="where">Der rote Faden: Von den Römern über die mittelalterliche Stadt und ihre Klöster bis zur Säkularisierung, und parallel die Geschichte des Würzweins von der Antike bis 1956.</p>
+  </section>
+
+  <section class="box orga" id="orga">
+    <h2>Orga: so läuft der Glühwein</h2>
+    <ul>
+      <li><b>Am Anfang ankündigen</b> (Punkt „Organisatorisches“): Am Ende gibt es eine Sammelbestellung über dich.</li>
+      <li><b>Auswahl:</b> Quirinus-Punsch (roter Glühwein), Kinderpunsch oder Kakao.</li>
+      <li><b>Bestellung abfragen</b> am Ende der Tour, dann an der Glühweinpyramide gesammelt durchgeben. Der Standbetreiber ist meist vor Ort, mit ihm ist alles abgesprochen. Beispiel aus einer Tour: 19× Rot, 2× Kakao, 2× Kinderpunsch, ging zügig.</li>
+      <li><b>Kein Pfand:</b> Die Gruppe ist vom Pfandsystem befreit. Getränke kommen in grünen Keramiktassen mit Aufdruck „pfandfrei“.</li>
+      <li><b>Zweimal sagen</b> (Anfang und Ende): Tassen bitte wieder auf den Tresen stellen.</li>
+      <li><b>Zum Schluss:</b> Fragerunde, Hinweis auf weitere Formate (Nachtwächter, Kulinarisches Neuss), Plaudern beim Punsch.</li>
+    </ul>
+  </section>
+
+  <!-- 1 -->
+  <article class="box station" id="s1">
+    <div class="st-head"><div class="num">1</div><div><h2>Obertor</h2><p class="where">Treffpunkt · Begrüßung, Orga, 2000 Jahre im Überblick</p></div></div>
+    <div class="tags"><b>Römer</b><b>Novaesium</b><b>Stadtwerdung</b><b>Stadtmauer</b><b>Belagerung 1474/75</b></div>
+    <dl>
+      <dt>Römer und Novaesium</dt>
+      <dd>16 v. Chr. legen die Römer südlich der heutigen Altstadt ein Legionslager an, Novaesium, eines der ältesten römischen Militärlager im Rheinland (heute Bodendenkmal in Gnadental, Teil des UNESCO-Welterbes Niedergermanischer Limes). Darum feierte Neuss 1984 sein 2000-jähriges Jubiläum. Neben dem Lager entstanden zivile Siedlungen, die Römerstraße am Rhein verband Neuss mit Köln und Xanten. Hinweis: Die Römische Sammlung des Clemens-Sels-Museums liegt direkt am Obertor.</dd>
+      <dt>Stadtwerdung um 1190</dt>
+      <dd>Aus der Siedlung um das Quirinusstift wird im 12. Jahrhundert eine befestigte Stadt. Kernmerkmal ist die Stadtmauer mit sechs Toren: Obertor, Niedertor, Rheintor, Hessentor, Hamtor und Zolltor.</dd>
+      <dt>Das Obertor</dt>
+      <dd>Älteste sichtbare Teile aus dem 13. Jahrhundert. „Ober“ heißt: Richtung Oberrhein. Es kontrollierte die Handelsstraße nach Köln und ist das einzige der sechs Tore, das vollständig erhalten ist. Zusammen mit dem Clemens-Sels-Museum beherbergt es die stadtgeschichtliche Sammlung. <span class="warn">Zurzeit geschlossen:</span> Wasserschaden nach Starkregen im Mai 2022, Restaurierung voraussichtlich bis Ende 2026.</dd>
+      <dt>Belagerung durch Karl den Kühnen (29. Juli 1474 bis Ende Mai/Anfang Juni 1475)</dt>
+      <dd>Hintergrund ist die Kölner Stiftsfehde: Die Landstände setzen Erzbischof Ruprecht von der Pfalz ab und wählen <b>Hermann von Hessen</b> zum Stiftsverweser. Ruprecht holt sich Karl den Kühnen von Burgund zu Hilfe. Hermann verteidigt Neuss mit den Bürgern fast elf Monate lang, bis ein Reichsheer anrückt und Karl abzieht. Der Dank des Kaisers Friedrich III.: Privilegien, darunter das Münzrecht und ein neues Wappen mit kaiserlichem Adler und Krone. Hermann wird 1480 Erzbischof von Köln.</dd>
+    </dl>
+    <div class="mine"><h4>Aus deinen Unterlagen: Obertor und Clemens Sels Museum</h4><p class="bk">Im Buch: Spicker 1b (S. 13) und 1c (S. 14)</p><ul><li>Seit 1985 Baudenkmal. Mitte 13. Jh. Teil der Stadtmauer (fertig unter Konrad von Hochstaden), Rundtürme im 14. Jh.</li><li>23 m hoher Mittelbau aus Tuff, Rundtürme aus Tuff und Basalt (Eifel, Laacher See). 5 Spitzbögen mit Nasen, dazwischen Ausgusslöcher. 1474/75 fanden hier die größten Kämpfe statt, Kanonenkugeln sitzen zur Abschreckung in der Fassade.</li><li>Kapelle zur schmerzhaften Mutter: Bittprozessionen während der Belagerung, danach hieß das Tor kurz „Liebfrauentor“. Anfang 18. Jh. als Backsteinbau erneuert.</li><li>Clemens Sels (1822–1893): Apotheker, Mitinhaber der Stearinkerzenfabrik an der Oberstraße 15 (heute zum Teil Stadtarchiv), aktiv im Altertumsverein. Sammelte im Geist der Romantik: Mittelalter, religiöse Kunst, Altertümer, Nazarener.</li><li>Pauline Sels (1828–1908), geb. Hoffstadt aus Erkelenz: vermachte der Stadt 250.000 Mark und die Sammlung mit der Auflage, mitten in der Stadt ein Museum zu bauen, „geeigneten Falles in Form eines griechischen Tempels“.</li><li>1912 Tempelbau am Markt, 1944/45 zerstört. Die Sammlung war ausgelagert und kam danach ins Obertor. 1950 Name Clemens-Sels-Museum, 1975 Neubau mit Brücke zum Obertor. Schwerpunkte: Symbolismus, Präraffaeliten, Nazarener, Rheinischer Expressionismus, Römerfunde.</li></ul></div>
+    <div class="gw">
+      <h4>Glühwein-Episode 1: Conditum Paradoxum (Antike)</h4>
+      <p>Im Kochbuch „De re coquinaria“, das dem Feinschmecker Apicius zugeschrieben wird, steht ein Würzwein: Wein mit Honig erhitzt, dazu Pfeffer, Lorbeer, Safran und Datteln, dann ziehen lassen. Er galt als Luxus- und Statusgetränk bei Gelagen. Apicius lebte unter Kaiser Tiberius (14–37 n. Chr.), also in der frühen Zeit der Neusser Lager.</p>
+    </div>
+    <div class="check"><strong>Kurz geprüft</strong>
+      <p>Das allererste Lager (16 v. Chr.) fällt noch unter Augustus, Tiberius kam erst 14 n. Chr. Besser sagen: „zur Zeit der frühen Römerlager in Neuss“. Die Rezeptsammlung selbst wurde erst um 400 n. Chr. zusammengestellt. Dass das Getränk kalt serviert wurde, ist für mittelalterliche Würzweine gut belegt, beim römischen Rezept würde ich es vorsichtiger formulieren.</p>
+      <p>In deinem Obertor-Text steht „französische Besatzung (1865)“. Die Franzosen waren aber von 1794 bis 1814 im Rheinland.</p>
+      <p>Für „1190“ habe ich keine Urkunde gefunden. Das Jahr ist in Neuss als Stadtwerdungsdatum gebräuchlich, bitte mit euren Verbandsunterlagen abgleichen.</p>
+    </div>
+    <div class="pics">
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Neuss_Obertor_2017.jpg" target="_blank" rel="noopener"><span>Obertor, Außenansicht</span><small>Smiley.toerist · CC BY-SA 4.0</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Clemens-Sels-Museum_und_Obertor.jpg" target="_blank" rel="noopener"><span>Obertor mit Clemens-Sels-Museum</span><small>Rolf Cosar · CC BY 3.0</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Neuss_(DE),_Obertor_--_2023_--_0084.jpg" target="_blank" rel="noopener"><span>Obertor, Innenansicht</span><small>Anil Öztas · CC BY-SA 4.0</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Novaesium_BJ_1904_tab_03.jpg" target="_blank" rel="noopener"><span>Grundriss Legionslager Novaesium (Koenen, 1904)</span><small>Constantin Koenen · gemeinfrei</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Novaesium_Tab_Peut_03.jpg" target="_blank" rel="noopener"><span>Novaesium auf der Tabula Peutingeriana (römische Straßenkarte)</span><small>gemeinfrei</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:201005151647_NE_RW,_Lagermarkierung.jpg" target="_blank" rel="noopener"><span>Markierung des Römerlagers heute</span><small>Hartmann Linge · CC BY-SA 4.0</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Apicius,_De_re_coquinaria,_1498_Wellcome_L0014639.jpg" target="_blank" rel="noopener"><span>Apicius, De re coquinaria (Druck 1498)</span><small>Wellcome Collection · CC BY 4.0</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Belagerung_von_Neuss_1474-1475_-_Conradius_Pfettisheim.jpg" target="_blank" rel="noopener"><span>Belagerung von Neuss 1474/75 (Pfettisheim)</span><small>gemeinfrei</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Het_kamp_van_Karel_de_Stoute_bij_de_belegering_van_Neuss_in_1475,_Adriaen_van_den_Houte_(1562)._Museum_Hof_van_Busleyden,_Mechelen.jpg" target="_blank" rel="noopener"><span>Karls Feldlager vor Neuss 1475 (Gemälde 1562)</span><small>Adriaen van den Houte · gemeinfrei</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Charles_the_Bold_1460.jpg" target="_blank" rel="noopener"><span>Karl der Kühne (Rogier van der Weyden)</span><small>gemeinfrei</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Hermann_von_Hessen,_um_1500.png" target="_blank" rel="noopener"><span>Hermann von Hessen, um 1500</span><small>Meister des Marienlebens · gemeinfrei</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:(088)_1-331_(1)Stadtmauer_u._Burggraben,_Rheinstra%C3%9Fe_Neuss.jpg" target="_blank" rel="noopener"><span>Reste der Stadtmauer, Rheinstraße</span><small>K. u. B. Limburg · CC BY-SA 3.0 de</small></a>
+    </div>
+  </article>
+
+  <!-- 2 -->
+  <article class="box station" id="s2">
+    <div class="st-head"><div class="num">2</div><div><h2>Oberstraße / Rottelsgasse</h2><p class="where">Ruhiger Erzählhalt in der Gasse, bevor es in die laute Michaelstraße geht</p></div></div>
+    <div class="tags"><b>Haus Rottels</b><b>Schützenmuseum</b><b>Klosterlandschaft</b><b>Goldenes Jahrhundert</b><b>Truchsessischer Krieg</b></div>
+    <dl>
+      <dt>Haus Rottels und Schützenmuseum</dt>
+      <dd>Ein ehemaliges Klostergebäude an der Oberstraße 58–60, um 1820 vom Seifensieder Franz Rottels zum Wohnhaus umgebaut, dahinter lag die Seifensiederei. Seit 2004 ist dort das Rheinische Schützenmuseum mit dem Joseph-Lange-Schützenarchiv. Am Männeken-Piss-Brunnen in der Gasse ist Platz für die Gruppe.</dd>
+      <dt>Geistliche und bürgerliche Stadt</dt>
+      <dd>Neuss war eine Stadt der Klöster und Stifte: das Quirinusstift, Klarissen, Franziskaner-Observanten, Jesuiten und weitere. Daneben wuchs das Bürgertum aus Kaufleuten und Handwerkern, gestützt auf Rheinhandel und Märkte.</dd>
+      <dt>Vom „goldenen Jahrhundert“ zum Truchsessischen Krieg</dt>
+      <dd>Nach 1475 bringen die kaiserlichen Privilegien (Münzrecht, Zollanteile, zusätzliche Jahrmärkte) einen Aufschwung, auch wenn die Belagerungsschulden lange drücken. Der Einschnitt kommt 1586: Im Truchsessischen Krieg (Kölner Krieg) halten Truppen des abgesetzten, zum Protestantismus übergetretenen Erzbischofs Gebhard Truchsess von Waldburg die Stadt. Alexander Farnese, Herzog von Parma, erstürmt Neuss im Juli 1586. Die Stadt wird geplündert und brennt großenteils nieder.</dd>
+    </dl>
+    <div class="mine"><h4>Aus deinen Unterlagen: Haus Rottels</h4><p class="bk">Im Buch: Spicker 2b (S. 20)</p><ul><li>1234 Minoritenkloster (Franziskaner), 1616 übernehmen die Jesuiten und gründen ein Gymnasium, 1773 wird der Orden aufgelöst und das Kloster teilweise abgerissen.</li><li>Danach Familie Rottels: „Seifensiederei, Thran-, Öl- und Lichterhandlung“, klassizistisches Wohnhaus aus der ersten Hälfte des 19. Jh.</li><li>1987 von der Jubiläumsstiftung der Sparkasse Neuss saniert, später an die Stadt übergeben. Heute auch Sitz des Schützenbüros.</li></ul></div>
+    <div class="check"><strong>Kurz geprüft</strong><p>Den Namen „Anatol-Männeken-Piss“ konnte ich in freien Quellen nicht bestätigen. Vor Ort kurz die Plakette am Brunnen ansehen, bevor du den Künstler nennst.</p></div>
+    <div class="pics">
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:2024-05-23_Haus_Rottels,_Oberstra%C3%9Fe_58-60_in_Neuss.jpg" target="_blank" rel="noopener"><span>Haus Rottels, Oberstraße 58–60</span><small>Paintdog · CC BY-SA 4.0</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Neuss,_Haus_Rottels_2008,_Detail_Sch%C3%BCtzenmuseum.JPG" target="_blank" rel="noopener"><span>Tafel Rheinisches Schützenmuseum</span><small>Michael Reschke · CC BY-SA 3.0</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Neuss_Kupferstich_von_Peter_Pannensmit_aus_Braun_%26_Hogenberg,_1590.jpg" target="_blank" rel="noopener"><span>Neuss mit Kirchen und Klöstern, Braun &amp; Hogenberg 1590</span><small>Peter Pannensmit · gemeinfrei</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Georg_Braun_-_Neuss_vor_dem_Krieg_1586_(Novesium).jpg" target="_blank" rel="noopener"><span>Neuss vor dem Krieg 1586 (Panorama)</span><small>Braun &amp; Hogenberg · gemeinfrei</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Neuss,_Merian_1646.png" target="_blank" rel="noopener"><span>Neuss bei Merian, 1646</span><small>Matthäus Merian · gemeinfrei</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Beleg_van_Neuss_door_Parma,_1586,_RP-P-OB-80.030.jpg" target="_blank" rel="noopener"><span>Belagerung durch Parma 1586</span><small>Rijksmuseum · CC0</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Inname_en_plundering_van_Neuss,_1586,_RP-P-OB-80.031.jpg" target="_blank" rel="noopener"><span>Einnahme und Plünderung 1586</span><small>Rijksmuseum · CC0</small></a>
+    </div>
+  </article>
+
+  <!-- 3 -->
+  <article class="box station" id="s3">
+    <div class="st-head"><div class="num">3</div><div><h2>Michaelstraße, Höhe Clarissenstraße</h2><p class="where">Eng und laut, eher kurz halten</p></div></div>
+    <div class="tags"><b>Ältestes Haus</b><b>Stadtbrand 1586</b><b>Fragen: Dom und Bier</b></div>
+    <dl>
+      <dt>Das älteste Haus von Neuss</dt>
+      <dd>Das „Alte Kaffeehaus“ in der Michaelstraße gilt als ältestes erhaltenes Haus der Stadt (1571). Damit hat es den großen Brand von 1586 überstanden, was die Geschichte gut verbindet.</dd>
+      <dt>Stadtbrand</dt>
+      <dd>Bei der Erstürmung durch Parma im Juli 1586 brannte der größte Teil der Stadt ab. Fast alles, was du heute in der Altstadt siehst, ist danach entstanden oder wiederaufgebaut.</dd>
+      <dt>Wenn jemand nach dem „Dom“ fragt</dt>
+      <dd>Das Quirinusmünster ist kein Dom, denn Neuss war nie Bischofssitz. Es ist seit 2009 eine Basilica minor (päpstlicher Ehrentitel).</dd>
+    </dl>
+    <div class="mine"><h4>Aus deinen Unterlagen: Brauerei „Im Dom“</h4><p class="bk">Im Buch: Spicker 3b (S. 27)</p><ul><li>Ältestes Neusser Gasthaus und einzige verbliebene Hausbrauerei (seit 1601). 1607 verarbeitet Braumeister Veit Kirchhoff laut Stadtrechnung 66 Sack Malz, mehr als jeder andere Brauer der Stadt.</li><li>Nach eigener Aussage die zweitälteste Altbierbrauerei der Welt (nach Bolten in Korschenbroich, 1266).</li><li>Das älteste Haus wurde vom Architekten Küppers renoviert.</li></ul></div>
+    <div class="check"><strong>Kurz geprüft</strong><p><span class="warn">ACHTUNG:</span> Deine Broschüre nennt das Haus 1577 und den Brand 1585, hier stehen 1571 und 1586 (Erstürmung durch Parma im Juli 1586). Vor der Tour klären.</p><p>Die genaue Hausnummer des Alten Kaffeehauses habe ich nicht verlässlich gefunden. Bitte einmal vor Ort ablaufen. Unten ist ein freies Foto eines denkmalgeschützten Fachwerkhauses der Michaelstraße (Nr. 69), nicht zwingend das älteste Haus.</p></div>
+    <div class="pics">
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Michaelstra%C3%9Fe_69.jpg" target="_blank" rel="noopener"><span>Fachwerkhaus Michaelstraße 69</span><small>Riccarda Maschke · CC0</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Neuss_rathaus_chronogramm.jpg" target="_blank" rel="noopener"><span>Chronogramm-Tafel am Rathaus (1586 und 1635)</span><small>Klaus Graf · CC0</small></a>
+    </div>
+  </article>
+
+  <!-- 4 -->
+  <article class="box station" id="s4">
+    <div class="st-head"><div class="num">4</div><div><h2>Clarissenkloster, Mitte Clarissenstraße</h2><p class="where">Halt am früheren Standort des Klosters</p></div></div>
+    <div class="tags"><b>Klarissen seit 1283</b><b>Hildegard von Bingen</b><b>Hypocras</b></div>
+    <dl>
+      <dt>Das Kloster</dt>
+      <dd>1283 durch eine Stiftung der Witwe Wendelmund von Kothausen gegründet, vom Kölner Erzbischof Siegfried von Westerburg bestätigt. 1716 Neubau, Bestand bis zur Säkularisation. Anfang des 19. Jahrhunderts abgerissen, um die Straße zu verbreitern. Erhalten ist nur der Gewölbekeller, heute eine Veranstaltungslocation.</dd>
+    </dl>
+    <div class="gw">
+      <h4>Glühwein-Episode 2: Mittelalter</h4>
+      <p><b>Hildegard von Bingen</b> (12. Jh.), Äbtissin und Universalgelehrte, empfahl gewürzte Weine als Heilmittel, etwa bei Magenbeschwerden und Schwäche. Wein galt als Medizin.</p>
+      <p><b>Hypocras:</b> Der Adel trank den nach dem griechischen Arzt Hippokrates benannten Würzwein kalt als Digestif. Der Name kommt auch vom „Hippokrates-Ärmel“, einem Filtersack, durch den der Wein gegossen wurde. Typisch: Zimt, Nelken, Ingwer, Honig oder Zucker.</p>
+      <p><b>Gewürze als Tarnung:</b> Wirte sollen mit Zimt und Nelken den sauren Geschmack von verdorbenem Wein überdeckt haben.</p>
+    </div>
+    <div class="check"><strong>Kurz geprüft</strong><p>Die „Tarnungs“-These ist eine verbreitete Anekdote, aber umstritten: Gewürze waren oft teurer als der Wein selbst. Am besten als „man erzählt sich“ bringen. Hypocras kalt getrunken: belegt.</p></div>
+    <div class="pics">
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:NE_Klarissenkloster_BH.jpg" target="_blank" rel="noopener"><span>Klarissenkloster bei Braun &amp; Hogenberg (Ausschnitt)</span><small>Günther Pabst · CC BY-SA 4.0</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Klarissenkloster_in_Neuss.png" target="_blank" rel="noopener"><span>Lage des Klarissenklosters im alten Stadtplan</span><small>gemeinfrei</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Hildegard_von_Bingen.jpg" target="_blank" rel="noopener"><span>Hildegard von Bingen (mittelalterliche Miniatur)</span><small>gemeinfrei</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Ypocras.jpg" target="_blank" rel="noopener"><span>Herstellung und Ausschank von Hypocras im Mittelalter</span><small>gemeinfrei</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Hypocras-label.JPG" target="_blank" rel="noopener"><span>Hypocras-Etikett heute</span><small>Benoît Prieur · CC0</small></a>
+    </div>
+  </article>
+
+  <!-- 5 -->
+  <article class="box station" id="s5">
+    <div class="st-head"><div class="num">5</div><div><h2>Marktplatz</h2><p class="where">Rathaus, Wappen, Schützenuhr</p></div></div>
+    <div class="tags"><b>Rathaus</b><b>Stadtwappen</b><b>Schützenuhr</b><b>Bürger-Schützenfest</b></div>
+    <dl>
+      <dt>Rathaus</dt>
+      <dd>Am Rathaus hängt eine Tafel mit zwei Chronogrammen (lateinische Sätze, deren Großbuchstaben als römische Zahlen eine Jahreszahl ergeben) auf 1586 und 1635: Zerstörung und Wiederaufbau. Ein schönes Mitmach-Rätsel für die Gruppe.</dd>
+      <dt>Wappen</dt>
+      <dd>Der kaiserliche Doppeladler und die Krone sind der Lohn für 1474/75. Laut Überlieferung durfte damals sonst nur Amsterdam die Kaiserkrone im Wappen führen.</dd>
+      <dt>Schützenuhr</dt>
+      <dd>Am Rathaus am Ende des Marktes. 2016/17 von Schützenkönig Gerd-Philipp I. Sassenrath gestiftet. Sie zählt Tage, Stunden und Minuten bis zum Schützenfest und zeigt während des Festes „Gaudete“ („Freut euch!“).</dd>
+      <dt>Neusser Bürger-Schützenfest</dt>
+      <dd>Jedes Jahr am letzten Augustwochenende. Über 7.000 marschierende Schützen und Musiker, gilt als weltweit größtes Schützenfest, das ein einziger Verein ausrichtet. Bis zu eine Million Besucher.</dd>
+    </dl>
+    <div class="mine"><h4>Aus deinen Unterlagen: Marktplatz und Krämerstraße</h4><p class="bk">Im Buch: Spicker 5b (S. 36)</p><ul><li>Marktbrunnen von Elmar Hillebrand: acht Bronzereliefs zur Stadtgeschichte (gegen den Uhrzeigersinn lesen), obendrauf Hermann von Hessen.</li><li>Rathaus: Vorgängerbau aus dem 17. Jh. mit klassizistischer Fassade von 1780, 1944 zerstört. Heutiger Bau 1954.</li><li>Wappen: silbernes Kreuz auf Rot (seit dem 13. Jh.) plus Doppeladler und Kaiserkrone (seit 1475).</li><li>Privilegien nach 1475: Münzrecht, Siegeln mit rotem Wachs, Rechte einer Hansestadt, Zollvorteile in Rheinberg, Zons, Bonn und Linz, ein weiterer Markttag.</li><li>Hier stand von 1912 bis 1944 der Museumstempel der Familie Sels.</li><li>Krämerstraße (vorher ankündigen, nicht dort halten): Schützensteine mit Spendernamen. Jeder kann einen legen lassen, Antrag bei der Tourist Information bis 31. Mai.</li></ul></div>
+    <div class="pics">
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Neuss_center_(2)_Markt_(Neuss).jpg" target="_blank" rel="noopener"><span>Markt mit Rathaus</span><small>MOs810 · CC BY 4.0</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Neuss_(DE),_Rathaus_--_2023_--_0011.jpg" target="_blank" rel="noopener"><span>Rathaus-Eingang</span><small>Anil Öztas · CC BY-SA 4.0</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Neuss_rathaus_chronogramm.jpg" target="_blank" rel="noopener"><span>Chronogramm-Tafel</span><small>Klaus Graf · CC0</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:DEU_Neuss_COA.svg" target="_blank" rel="noopener"><span>Stadtwappen Neuss</span><small>gemeinfrei</small></a>
+    </div>
+  </article>
+
+  <!-- 6 -->
+  <article class="box station" id="s6">
+    <div class="st-head"><div class="num">6</div><div><h2>Zeughaus am Freithof</h2><p class="where">Klöster, Säkularisierung, Franzosen und Preußen</p></div></div>
+    <div class="tags"><b>Observantenkloster 1637</b><b>Säkularisation 1802</b><b>Preußisches Zeughaus</b></div>
+    <dl>
+      <dt>Baugeschichte</dt>
+      <dd>Ab 1637 als Kirche des Klosters der Franziskaner-Observanten gebaut.</dd>
+      <dt>Französische Zeit und Säkularisierung</dt>
+      <dd>Ab 1794 ist das Rheinland französisch besetzt. 1802 werden die Klöster aufgehoben, ihr Besitz geht an den Staat oder die Stadt, viele Klostergebäude werden abgerissen. Auch das Quirinusstift (ursprünglich Benediktinerinnenkloster, seit dem 12. Jh. adliges Damenstift) wird aufgelöst, seine Stiftsgebäude verschwinden, die Kirche bleibt.</dd>
+      <dt>Preußen</dt>
+      <dd>Das Zeughaus fällt 1802 an die Stadt. Ab 1815 mietet es der preußische Staat und nutzt es bis etwa 1855 als Zeughaus, also als Waffenlager. Daher der Name. Danach Konzerthaus, Schule und Theatersaal, heute Veranstaltungsort.</dd>
+    </dl>
+    <div class="mine"><h4>Aus deinen Unterlagen: Zeughaus und Löwen</h4><p class="bk">Im Buch: Spicker 6b (S. 48)</p><ul><li>Das Kloster wurde erst 1655 fertig. Nach der Säkularisation Zeughaus des preußischen Landwehrbataillons, heute betrieben von Neuss Marketing.</li><li>Die Löwen: 1929 errichtet als Denkmal für die Toten des Ersten Weltkriegs.</li></ul></div>
+    <div class="check"><strong>Kurz geprüft</strong><p>„Einziges erhaltenes Klostergebäude“ ist angreifbar: Auch Haus Rottels war ein Klostergebäude, und vom Klarissenkloster steht der Keller. Sicherer: „das eindrucksvollste erhaltene Klostergebäude“. die Kollegin nennt die Quirinus-Gemeinschaft „Benediktinerinnenkloster“. Das stimmt für die Anfänge, zur Zeit der Säkularisierung war es ein Kanonissenstift.</p></div>
+    <div class="pics">
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Neuss_(DE),_Zeughaus_--_2024_--_0003.jpg" target="_blank" rel="noopener"><span>Zeughaus heute</span><small>Anil Öztas · Freie Kunst (FAL)</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Neuss_Zeughaus_v_SO.JPG" target="_blank" rel="noopener"><span>Zeughaus von Südosten</span><small>Beckstet · CC BY-SA 3.0</small></a>
+    </div>
+  </article>
+
+  <!-- 7 -->
+  <article class="box station" id="s7">
+    <div class="st-head"><div class="num">7</div><div><h2>Freithof mit Blick aufs Münster, dann Münsterplatz</h2><p class="where">Letzter Halt, danach Glühweinpyramide</p></div></div>
+    <div class="tags"><b>Quirinus</b><b>Gepa 1050</b><b>Pilger und Reliquien</b><b>Wolbero 1209</b></div>
+    <dl>
+      <dt>Quirinus und Gepa</dt>
+      <dd>Laut Überlieferung brachte Äbtissin Gepa, Schwester von Papst Leo IX., um 1050 die Gebeine des römischen Märtyrers Quirinus von Rom nach Neuss. Die erste Erwähnung einer Kirche an dieser Stelle stammt von 1043.</dd>
+      <dt>Reliquien und Pilger</dt>
+      <dd>Quirinus zog viele Pilger an, etwa bei Pferde- und Hautleiden. Das brachte Geld und Ansehen, und war ein Grund für den großen Neubau.</dd>
+      <dt>Wolbero und Sophia</dt>
+      <dd>Grundsteinlegung am 9. Oktober 1209 unter Äbtissin Sophia. Die Bauinschrift nennt „Magister Wolbero“: der erste namentlich bekannte Baumeister nördlich der Alpen. Gebaut bis etwa 1230 im Rheinischen Übergangsstil, der Chor mit drei Konchen erinnert an Kölner Kirchen wie St. Maria im Kapitol.</dd>
+      <dt>Kuppel und Quirinusfigur</dt>
+      <dd>Nach einem Blitzschlag 1741 bekam das Münster die barocke Kuppel mit der Figur des Quirinus. Seit 2009 ist es Basilica minor.</dd>
+    </dl>
+    <div class="mine"><h4>Aus deinen Unterlagen: Münsterplatz</h4><p class="bk">Im Buch: Spicker 7b (S. 53)</p><ul><li>Vogthaus von 1597 („Haus zu den Heiligen Drei Königen“), Sitz des Vogts des Kölner Erzbischofs. Schützenglockenspiel seit 1975, täglich um 11, 15 und 17 Uhr: 27 Figuren aus Lindenholz, 2 Pferde und eine Kanone, Start mit „Tochter Zion“.</li><li>Quirinusschrein von 1900, geöffnet 1887 und 2000. Die Quirinusfigur (600 kg) wurde 2005 abgenommen, darin lagen drei Flaschen als Flaschenpost von Handwerkern. 2006 wieder aufgesetzt.</li><li>Schützenportal (Elmar Hillebrand): früher der Eingang für Volk und Pilger. Hl. Jakobus (Bert Gerresheim): Neuss war das größte Pilgerzentrum am Niederrhein.</li><li>Kardinal Frings: Erzbischof von Köln 1942–1969, Silvesterpredigt 1946, daher „fringsen“. Im Mantel des Denkmals sitzt eine Heuschrecke.</li></ul></div>
+    <div class="gw">
+      <h4>Glühwein-Episode 3: Der erste Flaschen-Glühwein (1956)</h4>
+      <p>Winter 1956: Der Augsburger Weinhändler Rudolf Kunzmann füllt in seiner kleinen Kellerei in Augsburg-Pfersee erstmals gewürzten und gezuckerten Wein in Flaschen und verkauft ihn als Glühwein. Weil Zucker als Zutat damals verboten war, bekam er vom Marktamt einen Bußgeldbescheid. Genau dieser Bescheid gilt heute als Beleg für den ersten Flaschen-Glühwein Deutschlands. Später wurde das Weinrecht angepasst.</p>
+    </div>
+    <div class="check"><strong>Kurz geprüft</strong><p>Bei Sophia sind die Quellen uneinheitlich: Die Äbtissinnenliste nennt Sophia von Wevelinghoven (wie die Kollegin), der Wikipedia-Artikel zum Münster Sophia von Altena, Schwester von Erzbischof Adolf. Einfach „Äbtissin Sophia“ zu sagen ist sicher. Kunzmann 1956: bestätigt.</p><p>Bei der Flaschenpost in der Quirinusfigur nennt die Broschüre „1180“. Das ist vermutlich ein Tippfehler für 1880.</p><p><span class="warn">ACHTUNG:</span> Deine Broschüre sagt, das Münster sei um 1240 vollendet worden, hier steht etwa 1230. Vor der Tour klären.</p></div>
+    <div class="pics">
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Basilica_of_St._Quirinus_-_Neuss_-_01.JPG" target="_blank" rel="noopener"><span>Quirinusmünster, Gesamtansicht</span><small>EmDee · CC BY-SA 3.0</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:2025_Quirinusm%C3%BCnster_Neuss.jpg" target="_blank" rel="noopener"><span>Quirinusmünster 2025</span><small>Chris06 · CC BY-SA 4.0</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Neuss,_Quirinus-M%C3%BCnster,_Bauinschrift_des_Wolbero_(2008).JPG" target="_blank" rel="noopener"><span>Bauinschrift des Wolbero (1209)</span><small>Ffprfrd · CC BY-SA 3.0</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Quirinuskuppel.jpg" target="_blank" rel="noopener"><span>Quirinusfigur auf der Kuppel</span><small>Helmut Wessels · frei nutzbar</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Neuss,_Weihnachtsmarkt_(2007).jpg" target="_blank" rel="noopener"><span>Weihnachtsmarkt Neuss am Münster</span><small>Helmut Wessels · gemeinfrei</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Gl%C3%BChwein_(4213246328).jpg" target="_blank" rel="noopener"><span>Glühwein (Symbolbild)</span><small>upyernoz · CC BY 2.0</small></a>
+      <a class="pic" href="https://commons.wikimedia.org/wiki/File:Mulled_wine_(Gl%C3%BChwein)_ingredients.png" target="_blank" rel="noopener"><span>Glühwein-Gewürze (Grafik)</span><small>GeoO · CC BY-SA 4.0</small></a>
+    </div>
+  </article>
+
+  <section class="box" id="ende" style="scroll-margin-top:72px">
+    <h2>Abschluss: Trinkgeld und Segen</h2>
+    <p class="bk" style="color:var(--muted);font-size:.85rem;font-weight:600">Im Buch: Abschluss-Spicker (S. 65)</p>
+    <p>Hat’s euch gefallen, kommt bald wieder, singt Schützen- und Karnevalslieder.<br>Steigt tiefer ein in diese Stadt, die unglaublich viel zu bieten hat.<br>Hat’s heut gefallen – gebt ein Stück, ein Münzchen hier – ein kleines Glück.<br>Geht fröhlich heim, legt Neuss auf euer Herz, Quirinus schütze euch vor jedem Schmerz.</p>
+    <p><b>Quirinussegen (kurz):</b> kräftige Beine, ein waches Herz für die Geschichte, ein gutes Gedächtnis für die schönsten Geschichten. Ein kleiner Impuls der Großzügigkeit wäre „ganz im Sinne des Heiligen Quirinus“, dann den Hut rumgehen lassen. „… und führe euch bald wieder unter die Türme von Neuss zurück.“</p>
+  </section>
+
+  <section class="box" id="spick" style="scroll-margin-top:72px">
+    <h2>Spickzettel</h2>
+    <div class="cheat">
+      <div class="tbl"><table>
+        <tr><td>16 v. Chr.</td><td>Römisches Legionslager Novaesium</td></tr>
+        <tr><td>1043</td><td>Erste Erwähnung einer Kirche, Quirinus genannt</td></tr>
+        <tr><td>um 1050</td><td>Gepa bringt Quirinus-Reliquien</td></tr>
+        <tr><td>um 1190</td><td>Stadtwerdung, Mauer mit 6 Toren</td></tr>
+        <tr><td>9.10.1209</td><td>Grundstein Münster, Meister Wolbero</td></tr>
+        <tr><td>13. Jh.</td><td>Älteste Teile des Obertors</td></tr>
+        <tr><td>1234</td><td>Minoritenkloster (später Haus Rottels)</td></tr>
+        <tr><td>1283</td><td>Gründung Klarissenkloster</td></tr>
+        <tr><td>1474/75</td><td>Belagerung durch Karl den Kühnen</td></tr>
+        <tr><td>1571?</td><td>Ältestes erhaltenes Haus („Altes Kaffeehaus“), Broschüre sagt 1577</td></tr>
+        <tr><td>1586</td><td>Parma erobert Neuss, Stadtbrand (Broschüre: 1585)</td></tr>
+        <tr><td>1597</td><td>Vogthaus am Münsterplatz</td></tr>
+        <tr><td>1616</td><td>Jesuiten-Gymnasium im Minoritenkloster</td></tr>
+        <tr><td>1637</td><td>Bau der Observantenkirche (Zeughaus)</td></tr>
+        <tr><td>1655</td><td>Observantenkloster fertig</td></tr>
+        <tr><td>1741</td><td>Blitz, Münster bekommt Kuppel</td></tr>
+        <tr><td>1773</td><td>Jesuitenorden aufgelöst</td></tr>
+        <tr><td>1802</td><td>Säkularisation, Klöster aufgehoben</td></tr>
+        <tr><td>1815</td><td>Preußen, Zeughaus wird Waffenlager</td></tr>
+        <tr><td>1912</td><td>Museumstempel der Sels am Markt</td></tr>
+        <tr><td>1954</td><td>Neues Rathaus</td></tr>
+        <tr><td>1956</td><td>Kunzmann: erster Flaschen-Glühwein</td></tr>
+        <tr><td>1975</td><td>Neubau Clemens-Sels-Museum, Schützenglockenspiel</td></tr>
+        <tr><td>2009</td><td>Münster wird Basilica minor</td></tr>
+        <tr><td>2022</td><td>Wasserschaden, Obertor geschlossen (bis etwa Ende 2026)</td></tr>
+      </table></div>
+      <div style="display:grid;gap:14px">
+        <div><h3>Personen</h3>
+          <ul>
+            <li><b>Apicius</b>: römischer Feinschmecker unter Tiberius</li>
+            <li><b>Gepa</b>: Äbtissin, Schwester Papst Leos IX.</li>
+            <li><b>Sophia</b>: Äbtissin beim Baubeginn 1209</li>
+            <li><b>Wolbero</b>: Baumeister des Münsters</li>
+            <li><b>Hildegard von Bingen</b>: Würzwein als Medizin</li>
+            <li><b>Karl der Kühne</b>: Herzog von Burgund, Belagerer</li>
+            <li><b>Hermann von Hessen</b>: Verteidiger, später Erzbischof</li>
+            <li><b>Alexander Farnese (Parma)</b>: Eroberer 1586</li>
+            <li><b>Franz Rottels</b>: Seifensieder</li>
+            <li><b>Rudolf Kunzmann</b>: Glühwein-Pionier</li>
+            <li><b>Clemens und Pauline Sels</b>: Sammler und Stifterin des Museums</li>
+            <li><b>Veit Kirchhoff</b>: größter Brauer der Stadt 1607</li>
+            <li><b>Elmar Hillebrand</b>: Marktbrunnen, Frings-Denkmal, Schützenportal</li>
+            <li><b>Josef Kardinal Frings</b>: Erzbischof, „fringsen“</li>
+          </ul></div>
+        <div><h3>Glühwein-Bogen</h3>
+          <ul><li>Antike: Conditum Paradoxum</li><li>Mittelalter: Hildegard, Hypocras (kalt)</li><li>1956: erster Flaschen-Glühwein</li><li>Heute: Quirinus-Punsch an der Pyramide</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+document.querySelectorAll('a.pic').forEach(function(a){
+  var m=a.href.match(/\/wiki\/File:(.+)$/); if(!m) return;
+  var src=a.href;
+  a.href='https://commons.wikimedia.org/wiki/Special:FilePath/'+m[1]+'?width=1600';
+  var q=document.createElement('a'); q.href=src; q.target='_blank'; q.rel='noopener'; q.textContent='Quelle'; q.className='src';
+  a.querySelector('small').insertAdjacentElement('afterend',q);
+  a.parentNode.insertBefore(q,a.nextSibling);
+  var w=document.createElement('div'); w.className='picw'; a.parentNode.insertBefore(w,a); w.appendChild(a); w.appendChild(q);
+});
+</script>
+<p class="foot">Vorlesen nutzt die Sprachausgabe deines Geräts, die Stimmen klingen je nach Gerät anders. Fakten abgeglichen mit Wikipedia (Obertor, Belagerung von Neuss, Quirinus-Münster, Wolbero, Zeughaus, Haus Rottels, Klarissenkloster Neuss, Hypocras, Glühwein, Neusser Bürger-Schützenfest, Äbtissinnen von St. Quirin). Bilder: Wikimedia Commons, Lizenz und Urheber stehen jeweils dabei. Bei Nutzung in einer Präsentation Urheber und Lizenz nennen.</p>
+</div>
+
+<div class="player" id="player" role="region" aria-label="Vorlesen">
+  <div class="in">
+    <span class="lbl" id="p-lbl" aria-live="polite">Vorlesen</span>
+    <button type="button" id="p-prev" aria-label="Vorheriger Absatz">⏮</button>
+    <button type="button" id="p-pause">⏸ Pause</button>
+    <button type="button" id="p-next" aria-label="Nächster Absatz">⏭</button>
+    <button type="button" id="p-stop">⏹ Stopp</button>
+    <select id="p-rate" aria-label="Tempo"><option value="0.8">Langsam</option><option value="1" selected>Normal</option><option value="1.2">Schnell</option></select>
+    <select id="p-voice" aria-label="Stimme"></select>
+  </div>
+</div>
+<script>
+(function(){
+var synth=window.speechSynthesis;
+var hint=document.getElementById('tts-hint');
+if(!synth||!window.SpeechSynthesisUtterance){hint.textContent='Dein Browser kann leider nicht vorlesen.';document.getElementById('tts-all').disabled=true;return;}
+var SEL='h2,h3,h4,p,li,dt,dd,tr,.route';
+var SKIP='.pics,.picw,nav,.player,.bk,.tts-btn,.tts-note,.foot,header .check';
+function fix(t){return t.replace(/\s+/g,' ')
+ .replace(/v\. ?Chr\./g,'vor Christus').replace(/n\. ?Chr\./g,'nach Christus')
+ .replace(/\bca\./g,'circa').replace(/\bJh\./g,'Jahrhundert').replace(/\bz\. ?B\./g,'zum Beispiel').replace(/\bbzw\./g,'beziehungsweise')
+ .replace(/\bS\. (\d)/g,'Seite $1').replace(/\bgeb\./g,'geborene').replace(/\bMio\./g,'Millionen')
+ .replace(/(\d+)×/g,'$1 mal').replace(/→/g,', ').replace(/(\d{3,4})\/(\d{2,4})/g,'$1 bis $2').replace(/(\d)–(\d)/g,'$1 bis $2')
+ .replace(/\?(?=[^\s])/g,'').trim();}
+function txt(el){
+ if(el.tagName==='TR'){return [].map.call(el.cells,function(c){return c.textContent.trim()}).join(': ')+'.';}
+ if(el.classList.contains('route')){return 'Route: '+[].map.call(el.querySelectorAll('span'),function(s){return s.textContent}).join(', ')+'.';}
+ var c=el.cloneNode(true);[].forEach.call(c.querySelectorAll(SKIP+',ul,ol'),function(x){x.remove()});
+ var t=c.textContent.trim(); if(t&&!/[.!?:“"]$/.test(t))t+='.'; return t;}
+function items(root){
+ var out=[];[].forEach.call(root.querySelectorAll(SEL),function(el){
+  if(el.closest(SKIP))return;
+  if(el.tagName!=='TR'&&el.closest('tr'))return;
+  if(el.tagName==='P'&&el.closest('li,dd'))return;
+  if(el.closest('.route')&&!el.classList.contains('route'))return;
+  var t=fix(txt(el)); if(t.replace(/[.\s]/g,'').length) out.push({el:el,t:t});});
+ return out;}
+function chunks(t){var parts=t.match(/[^.!?;]+[.!?;]*[“"]?\s*/g)||[t],out=[],cur='';
+ parts.forEach(function(p){if((cur+p).length>220&&cur){out.push(cur);cur=p}else cur+=p});if(cur.trim())out.push(cur);return out;}
+var voices=[],vsel=document.getElementById('p-voice');
+function loadVoices(){var all=synth.getVoices();voices=all.filter(function(v){return /^de/i.test(v.lang)});if(!voices.length)voices=all;
+ var pref=['Anna','Helena','Petra','Google Deutsch','Markus','Yannick'];
+ voices.sort(function(a,b){function s(v){var i=pref.findIndex(function(p){return v.name.indexOf(p)>=0});return (i<0?50:i)-(v.localService?0:0)}return s(a)-s(b)});
+ var keep=null;try{keep=localStorage.getItem('tts-voice')}catch(e){}
+ vsel.innerHTML='';voices.forEach(function(v,i){var o=document.createElement('option');o.value=i;o.textContent=v.name.replace(/\(.*\)/,'').trim();if(v.name===keep)o.selected=true;vsel.appendChild(o)});
+ vsel.style.display=voices.length>1?'':'none';}
+loadVoices();if(synth.onvoiceschanged!==undefined)synth.onvoiceschanged=loadVoices;
+vsel.onchange=function(){try{localStorage.setItem('tts-voice',voices[vsel.value].name)}catch(e){};restart();};
+var rsel=document.getElementById('p-rate');try{var r=localStorage.getItem('tts-rate');if(r)rsel.value=r}catch(e){}
+rsel.onchange=function(){try{localStorage.setItem('tts-rate',rsel.value)}catch(e){};restart();};
+var Q=[],qi=0,ci=0,cs=[],paused=false,run=0,curBtn=null,player=document.getElementById('player'),lbl=document.getElementById('p-lbl'),pbtn=document.getElementById('p-pause');
+function mark(el){[].forEach.call(document.querySelectorAll('.tts-now'),function(x){x.classList.remove('tts-now')});if(el){el.classList.add('tts-now');var r=el.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-120)el.scrollIntoView({block:'center',behavior:'smooth'});}}
+function speakNext(id){
+ if(id!==run)return;
+ if(cs.length&&ci>=cs.length){qi++;ci=0;cs=[];}
+ if(qi>=Q.length){stop();return;}
+ if(!cs.length){cs=chunks(Q[qi].t);mark(Q[qi].el);}
+ var u=new SpeechSynthesisUtterance(cs[ci]);u.lang='de-DE';u.rate=parseFloat(rsel.value);
+ var v=voices[vsel.value];if(v)u.voice=v;
+ u.onend=function(){if(id!==run)return;ci++;speakNext(id)};
+ u.onerror=function(e){if(id!==run||e.error==='interrupted'||e.error==='canceled')return;ci++;speakNext(id)};
+ synth.speak(u);}
+function play(list,label,btn){synth.cancel();run++;Q=list;qi=0;ci=0;cs=[];paused=false;
+ if(curBtn)curBtn.classList.remove('on');curBtn=btn;if(btn)btn.classList.add('on');
+ lbl.textContent=label;pbtn.textContent='⏸ Pause';player.classList.add('show');document.body.classList.add('playing');speakNext(run);}
+function restart(){if(!Q.length||!player.classList.contains('show'))return;synth.cancel();run++;cs=[];ci=0;paused=false;pbtn.textContent='⏸ Pause';speakNext(run);}
+function stop(){run++;synth.cancel();Q=[];mark(null);paused=false;player.classList.remove('show');document.body.classList.remove('playing');if(curBtn)curBtn.classList.remove('on');curBtn=null;}
+function jump(d){if(!Q.length)return;synth.cancel();run++;qi=Math.max(0,Math.min(Q.length-1,qi+d));ci=0;cs=[];paused=false;pbtn.textContent='⏸ Pause';speakNext(run);}
+pbtn.onclick=function(){if(paused){synth.resume();paused=false;pbtn.textContent='⏸ Pause';
+  setTimeout(function(){if(!synth.speaking&&!paused)restart()},400);}
+ else{synth.pause();paused=true;pbtn.textContent='▶ Weiter';}};
+document.getElementById('p-stop').onclick=stop;
+document.getElementById('p-prev').onclick=function(){jump(-1)};
+document.getElementById('p-next').onclick=function(){jump(1)};
+// Knöpfe je Abschnitt
+[].forEach.call(document.querySelectorAll('.wrap > section.box, .wrap > article.box'),function(sec){
+ var h=sec.querySelector('h2');if(!h)return;
+ var b=document.createElement('button');b.type='button';b.className='tts-btn';b.textContent='▶ Vorlesen';
+ var name=h.textContent.trim();b.setAttribute('aria-label',name+' vorlesen');
+ b.onclick=function(){if(curBtn===b){stop();return;}play(items(sec),name,b)};
+ var head=sec.querySelector('.st-head');if(head)head.insertAdjacentElement('afterend',b);else h.insertAdjacentElement('afterend',b);});
+var all=document.getElementById('tts-all');
+all.onclick=function(){if(curBtn===all){stop();return;}var l=[];[].forEach.call(document.querySelectorAll('.wrap > section.box, .wrap > article.box'),function(s){l=l.concat(items(s))});play(l,'Ganze Seite',all)};
+// Chrome bricht lange Wiedergaben nach ~15 s ab: regelmäßig anstoßen
+setInterval(function(){if(synth.speaking&&!paused&&!/iPad|iPhone|Mac/.test(navigator.userAgent)){synth.pause();synth.resume();}},10000);
+addEventListener('pagehide',function(){synth.cancel()});
+})();
+</script>
+</body>
+</html>
