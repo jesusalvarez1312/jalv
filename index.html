@@ -353,7 +353,8 @@ const LINKS = {
   stadtrundfahrt:"https://jesusalvarez1312.github.io/stadtrundfahrt/",
   koelnschueler: "https://jesusalvarez1312.github.io/jalv/koeln-schuelerfuehrung/",
   koelnrally:    "https://jesusalvarez1312.github.io/jalv/koeln-stadtrally/",
-  neussgluehwein:"https://jesusalvarez1312.github.io/jalv/neuss-gluehwein/"
+  neussgluehwein:"https://jesusalvarez1312.github.io/jalv/neuss-gluehwein/",
+  erbfolgekrieg: "https://jesusalvarez1312.github.io/jalv/erbfolgekrieg/"
 };
 
 /* ============================================================
@@ -424,7 +425,8 @@ const FUEHRUNGEN = [
   {key:"stadtrundfahrt",stadt:"duesseldorf", titel:"Stadtrundfahrt",       text:"Die große Runde durch Düsseldorf.",           art:"route"},
   {key:"koelnschueler", stadt:"koeln",       titel:"Köln für Schüler",     text:"14 Stationen vom Dom bis zur Madonna in den Trümmern, Deutsch und Spanisch.", art:"dom"},
   {key:"koelnrally",    stadt:"koeln",       titel:"Köln entdecken",       text:"Entdecker-Tipps nach Interessen, mit Notizen fürs Erasmus-Projekt, in vier Sprachen.", art:"route"},
-  {key:"neussgluehwein",stadt:"neuss",       titel:"Geschichte und Glühwein", text:"Sieben Halte vom Obertor zum Münster, drei Glühwein-Episoden, mit Vorlesefunktion.", art:"route"}
+  {key:"neussgluehwein",stadt:"neuss",       titel:"Geschichte und Glühwein", text:"Sieben Halte vom Obertor zum Münster, drei Glühwein-Episoden, mit Vorlesefunktion.", art:"route"},
+  {key:"erbfolgekrieg", stadt:"duesseldorf", titel:"Der Spanische Erbfolgekrieg", text:"Bilderbuch 1701–1714: Kaiserswerth, Neuss, Köln und Jan Wellem, Deutsch und Spanisch, mit Vorlesefunktion.", art:"route"}
 ];
 
 /* ============================================================
@@ -564,7 +566,7 @@ const SEITEN = {
     crumbs:[["Start","/"],["Gästeführer","/gaeste"],["Düsseldorf",null]],
     html:
     '<div class="page-head"><p class="eyebrow">Düsseldorf</p><h1>Meine Führungen</h1>'+
-    '<p>Drei fertige Seiten. Ein Klick öffnet sie in einem neuen Tab.</p></div>'+
+    '<p>Vier fertige Seiten. Ein Klick öffnet sie in einem neuen Tab.</p></div>'+
     '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(268px,1fr))">'+
     FUEHRUNGEN.filter(f=>f.stadt==="duesseldorf").map(f=>'<a class="tile tour" href="'+LINKS[f.key]+'" target="_blank" rel="noopener">'+
       '<div class="tour-art">'+ART[f.art]+'</div><div class="tour-body"><h3>'+f.titel+'</h3><p>'+f.text+'</p>'+
