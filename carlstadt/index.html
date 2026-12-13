@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carlstadt-Tour lernen</title>
+<meta name="claude:search" content="Lernseite für einen Stadtrundgang durch die Düsseldorfer Carlstadt. Zeigt eine Routenskizze, dreizehn Stationen mit Kernfakten, Hintergrund, Merksätzen, Anekdoten, Ideen für Bilder auf dem Tablet und je einem Zeitstrahl mit Stichwörtern, dazu ein Gesamt-Zeitstrahl und Quellenvergleich. Ähnlich einem Führungsskript oder Spickzettel für Stadtführer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a2b);--ink:light-dark(#13202e,#e9eef4);--soft:light-dark(#53606d,#a9b6c4);--blue:#12355b;--band:light-dark(#12355b,#081322);--red:#d1001f;--card:light-dark(#f2f5f9,#13253b);--line:light-dark(#d9e0e8,#24384f);--warn:light-dark(#fff1f2,#3a1218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px);margin-bottom:14px}h3{font-size:24px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--band);color:#fff;padding:36px 0 28px}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:center}
+header p{color:#d6e2ef;max-width:60ch}
+.kf{display:flex;flex-wrap:wrap;gap:22px;margin-top:20px}
+.kf b{display:block;font:600 30px Fraunces,serif;color:#fff}
+.kf span{font-size:14px;color:#c4d3e3}
+svg.map{width:100%;height:auto;display:block}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px 20px;border-bottom:1px solid var(--line);background:var(--bg)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px;background:var(--card)}
+nav a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+.zs{display:flex;overflow-x:auto;gap:0;margin:14px 0 6px;padding:4px 2px 10px;scroll-snap-type:x proximity}
+.zs div{flex:1 0 118px;position:relative;padding:30px 8px 0;text-align:center;scroll-snap-align:start}
+.zs div::before{content:"";position:absolute;left:0;right:0;top:46px;height:3px;background:var(--blue)}
+.zs div:first-child::before{left:50%}.zs div:last-child::before{right:50%}
+.zs div::after{content:"";position:absolute;left:50%;top:39px;width:17px;height:17px;margin-left:-8.5px;border-radius:50%;background:var(--red);border:3px solid var(--bg)}
+.zs b{position:absolute;top:4px;left:0;right:0;color:var(--red);font:600 17px Fraunces,serif;font-variant-numeric:tabular-nums}
+.zs span{display:block;margin-top:30px;font-size:15px;line-height:1.3;font-weight:600}
+.zs.big b{font-size:20px}
+details.more{margin-top:10px}details.more summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.time{display:grid;gap:6px}
+.trow{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.trow b{color:var(--red);font-variant-numeric:tabular-nums}
+.st{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;padding:30px 0;border-bottom:1px solid var(--line)}
+.num{width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:600 26px Fraunces,serif}
+.where{color:var(--soft);font-size:15px;margin:4px 0 12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:10px}
+.box{background:var(--card);border-radius:12px;padding:14px 16px}
+.box h4{margin:0 0 6px;font-size:15px;color:var(--soft);font-weight:700}
+.box ul{margin:0;padding-left:1.1em}.box li{margin:4px 0}
+.merk{font-family:Fraunces,serif;font-size:19px;border-left:4px solid var(--red);padding:4px 0 4px 14px;margin:14px 0 0}
+.warn{background:var(--warn);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:15px}
+.warn b{color:var(--red)}
+button{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+body.hide .box ul li{color:transparent;text-shadow:0 0 9px var(--soft)}
+body.hide .box ul li:hover,body.hide .box ul li:focus{color:inherit;text-shadow:none}
+.src a{color:var(--ink)}
+.src li{margin:6px 0;font-size:15px}
+footer{padding:30px 0;color:var(--soft);font-size:14px}
+@media(max-width:760px){header .wrap{grid-template-columns:minmax(0,1fr)}.st{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div>
+<h1>Die Carlstadt: Festung, Franziskaner, Romantik</h1>
+<p>Lernskript nach dem Tourkonzept von Dietmar Schönhoff (Oktober 2026). 90 Minuten von der Tourist-Information bis zum Carlsplatz. Zu jeder Station: Kernfakten, Hintergrund, Merksatz, Anekdote und was du auf dem iPad zeigst.</p>
+<div class="kf">
+<div><b>1787</b><span>Carl Theodor erlaubt die Bebauung</span></div>
+<div><b>45 ha</b><span>kleinster Stadtteil, 2.207 Einwohner</span></div>
+<div><b>90 Min.</b><span>13 Stationen</span></div>
+</div>
+</div>
+<svg class="map" viewBox="0 0 520 400" role="img" aria-label="Routenskizze der Carlstadt mit dreizehn Stationen">
+<rect width="520" height="400" fill="#0e2a48"/>
+<path d="M0 0 H60 C85 120 50 250 85 400 H0 Z" fill="#2d6fa8"/>
+<text x="22" y="220" fill="#cfe3f5" font-size="16" transform="rotate(-80 22 220)" font-family="Source Sans 3">Rhein</text>
+<rect x="100" y="10" width="400" height="40" rx="6" fill="#1b3c62"/>
+<text x="420" y="36" fill="#cfe3f5" font-size="14" text-anchor="middle" font-family="Source Sans 3">Altstadt</text>
+<circle cx="300" cy="40" r="7" fill="#fff"/><text x="312" y="45" fill="#fff" font-size="13" font-family="Source Sans 3">Tourist-Info</text>
+<g stroke="#2a4f78" stroke-width="2"><path d="M150 80 V360 M230 80 V360 M300 80 V360 M370 80 V360 M440 80 V360 M120 130 H480 M120 200 H480 M120 270 H480 M120 330 H480"/></g>
+<path d="M95 345 C160 300 150 260 210 300" stroke="#4a9bd6" stroke-width="10" fill="none" stroke-linecap="round" opacity=".8"/>
+<polyline points="300,40 250,70 205,95 165,120 110,112 140,160 190,195 170,240 120,262 200,282 245,325 330,315 335,225 385,140" fill="none" stroke="#d1001f" stroke-width="4" stroke-dasharray="8 6"/>
+<g font-family="Fraunces" font-size="13" text-anchor="middle" fill="#fff"><circle cx="250" cy="70" r="12" fill="#d1001f"/><text x="250" y="75">1</text><circle cx="205" cy="95" r="12" fill="#d1001f"/><text x="205" y="100">2</text><circle cx="165" cy="120" r="12" fill="#d1001f"/><text x="165" y="125">3</text><circle cx="110" cy="112" r="12" fill="#d1001f"/><text x="110" y="117">4</text><circle cx="140" cy="160" r="12" fill="#d1001f"/><text x="140" y="165">5</text><circle cx="190" cy="195" r="12" fill="#d1001f"/><text x="190" y="200">6</text><circle cx="170" cy="240" r="12" fill="#d1001f"/><text x="170" y="245">7</text><circle cx="120" cy="262" r="12" fill="#d1001f"/><text x="120" y="267">8</text><circle cx="200" cy="282" r="12" fill="#d1001f"/><text x="200" y="287">9</text><circle cx="245" cy="325" r="12" fill="#d1001f"/><text x="245" y="330">10</text><circle cx="330" cy="315" r="12" fill="#d1001f"/><text x="330" y="320">11</text><circle cx="335" cy="225" r="12" fill="#d1001f"/><text x="335" y="230">12</text><circle cx="385" cy="140" r="12" fill="#d1001f"/><text x="385" y="145">13</text></g>
+<text x="508" y="392" fill="#8fb0d0" font-size="11" text-anchor="end" font-family="Source Sans 3">Skizze, nicht maßstabsgetreu</text>
+</svg>
+</div>
+</header>
+
+<nav class="scroll" id="nav"></nav>
+
+<main>
+<section id="zeit"><div class="wrap">
+<h2>Die Carlstadt im Zeitstrahl</h2>
+<div class="zs big" id="zs"></div>
+<details class="more"><summary>Ausführlich mit Erklärungen</summary><div class="time" id="time"></div></details>
+</div></section>
+
+<section id="intro"><div class="wrap">
+<h2>Zu Beginn: der Stadtteil</h2>
+<div class="cols">
+<div class="box"><h4>Name</h4><ul><li tabindex="0">Kurfürst Carl Theodor (1724–1799), seit 31.12.1742 als Carl IV. Kurfürst von der Pfalz und Herzog von Jülich-Berg.</li><li tabindex="0">Seit 30.12.1777 als Carl II. auch Kurfürst von Bayern, Regierungssitz von Mannheim nach München.</li><li tabindex="0">1787 Zustimmung zur Bebauung des Festungsgeländes „Auf der Zitadelle“.</li><li tabindex="0">Seit 2001 amtlich wieder mit C.</li></ul></div>
+<div class="box"><h4>Zahlen</h4><ul><li tabindex="0">45 ha, kleinster Stadtteil; 2.207 Einwohner (31.12.2025).</li><li tabindex="0">Vergleich: Hafen hat nur 408 Einwohner, ist aber mit 375 ha über 8-mal so groß.</li><li tabindex="0">Eine Grundschule (Citadellstraße), zwei Kitas.</li><li tabindex="0">Rund 25 Galerien und 12 Antiquitätenläden.</li></ul></div>
+<div class="box"><h4>Grenzen</h4><ul><li tabindex="0">Westen: Akademie-, Hafen-, Schulstraße, dann Rhein.</li><li tabindex="0">Osten: Kasernenstraße. Süden: Haroldstraße.</li><li tabindex="0">Norden: Grabenstraße, nördl. Carlsplatz, Bergerstraße, Hafenstraße.</li></ul></div>
+<div class="box"><h4>Institute und Museen</h4><ul><li tabindex="0">Heine-Institut, Instytut Polski, Institut français.</li><li tabindex="0">Hetjens, Filmmuseum, Schumann-Haus, Stadtmuseum, Marionettentheater. Alle liegen an der Route.</li></ul></div>
+</div>
+</div></section>
+
+<section id="stationen"><div class="wrap">
+<h2>Die Stationen</h2>
+<p><button id="hideBtn" type="button">Fakten verdecken zum Üben</button></p>
+<div id="list"></div>
+</div></section>
+
+<section id="visual"><div class="wrap">
+<h2>Visualisierungen während der Tour</h2>
+<div class="cols" id="vis"></div>
+</div></section>
+
+<section id="offen"><div class="wrap">
+<h2>Dossier und andere Quellen im Vergleich</h2>
+<p>Hier weicht das Dossier von anderen Quellen ab. Auf der Tour vorsichtig formulieren.</p>
+<div id="open"></div>
+</div></section>
+</main>
+<footer><div class="wrap">Stand 13.12.2026. Grundlage: „Führung durch die Carlstadt“, © Dietmar Schönhoff, Oktober 2026. Ergänzungen aus Stadtarchiv, Stadt Düsseldorf, KuLaDig und Schumann-Portal sind markiert.</div></footer>
+
+<script>
+{
+const T=[
+["1538","Ausbau Düsseldorfs zur Festung mit Zitadelle im Süden (Pasqualini). Ergänzung, nicht im Dossier."],
+["um 1620","Ältester Düsseldorfer Hafen an der heutigen Hafenstraße."],
+["1628","„Zum Schiffchen“ eröffnet, ältestes Restaurant der Stadt."],
+["1651","Franziskaner kommen unter Herzog Wolfgang Wilhelm; Kloster 1661, erste Kirche 1668."],
+["1684 · 1695","Haus des Polnischen Instituts (1684). Franziskaner gründen die Max-Schule (1695)."],
+["1736/37","Neue Kirche fertig (1736), erster Gottesdienst Oktober 1737."],
+["1777","Carl Theodor erhebt Krahes Zeichenschule zur Kunstakademie, ab 1782 im Palais Hontheim."],
+["1787","Bebauung des Festungsgeländes, Anlage von Carlsplatz und Bastionstraße."],
+["1804/05","Säkularisation, Kirche wird St. Maximilian; Kloster wird Lyzeum."],
+["1838","Gründung der Brauerei Schumacher, Citadellstraße 12."],
+["1852–1854","Clara und Robert Schumann wohnen Bilker Straße 15."],
+["1872","Mariensäule auf dem Maxplatz eingeweiht."],
+["1895","Berger Tor abgerissen, letzter Teil der Stadtbefestigung."],
+["1942","Bunker unter dem Carlsplatz für 5.000 Menschen."],
+["1969","Hetjens-Museum zieht ins wiederaufgebaute Palais Nesselrode."],
+["2020","Bilker Straße wird „Straße der Romantik und Revolution“ (9. Juni)."]
+];
+const S=[
+{id:"akademie",t:"Akademiestraße",w:"Start an der Tourist-Information",
+f:["Gehört östlich zur Altstadt, westlich zur Carlstadt. Name um 1782, vorher Kommissariatsstraße.","1709–1713 Bau des Kriegskommissariats, später Palais Hontheim (Lothar Friedrich von Hontheim, 1752 zurück ans Herzogtum).","1752 „Königliches Arrest- und Corrections-Haus“ im Westflügel, Eingang Schulstraße.","1782–1810 Kunstakademie im Palais: 1763 von Lambert Krahe als Zeichenschule gegründet, 1777 von Carl Theodor zur Akademie erhoben."],
+f2:["1810 zieht die Akademie aus, dann Innenministerium des Großherzogtums Berg.","Danach Gericht und Gefängnis: im November 1848 sitzt hier Ferdinand Lassalle ein.","Gefängnispfarrer 1841–1867: Friedrich Eduard Gerst, genannt „Pastor Jääsch“.","1831 Dammstraße auf dem Damm des zugeschütteten Berger Hafens."],
+m:"Erst Kriegskasse, dann Kunstakademie, dann Gefängnis: ein Haus, drei Leben.",
+a:"Galerie-Inspektor Aloys Cornelius wurde beim Malen vom Lärm einer Schulklasse gestört, packte den ersten Schüler und zerbrach seinen Malstock auf dessen Rücken. Der Junge war Heinrich Heine.",
+v:"Porträt des jungen Heine plus Zeichnung eines Malstocks als Einstieg in die Anekdote."},
+{id:"hafen",t:"Hafenstraße",w:"Rechts in die Hafenstraße",
+f:["Um 1795 noch Franziskusstraße.","Am ältesten Düsseldorfer Hafen (um 1620), das Becken wurde um 1990 nachgebildet.","„Zum Schiffchen“, ältestes Restaurant der Stadt, seit 1628. Leer seit Herbst 2024, Wiedereröffnung 2027 geplant.","Rechts: Weg zwischen Hetjens-Museum und Wohnhaus, benannt nach Pastor Jääsch."],
+f2:[],
+m:"Wo heute Wasser im Becken steht, lag der erste Hafen der Stadt.",
+a:"Das Schiffchen ist fast 400 Jahre alt und steht gerade leer: ein Restaurant mit Pause.",
+v:"Historischer Stadtplan mit dem alten Hafenbecken zwischen Altstadt und Zitadelle."},
+{id:"maxkirche",t:"Maxkirche St. Maximilian",w:"Links an der Schulstraße",
+f:["Dreischiffige Backsteinkirche, nicht geostet, ohne Querhaus, 48,2 m lang, 18 m breit.","Über dem Portal: hl. Antonius von Padua und MDCCXXXVI = 1736.","1651 Franziskaner unter Herzog Wolfgang Wilhelm; Kloster 1661, erste Kirche 1668.","Einsturzgefahr: Neubau, Grundstein 1735, fertig 1736, erster Gottesdienst Oktober 1737."],
+f2:["Nach der Säkularisation 1804 ab 1805 2. Stadtpfarrkirche, geweiht St. Maximilian und Joseph, nach Kurfürst Maximilian IV. Joseph. So wurde sie vor dem Abriss gerettet.","Kanzel 1737, dahinter hl. Barbara und Petrus von Alcantara.","Adlerpult von 1449, um 1804 aus der Abtei Altenberg gebracht.","Im Krieg stark beschädigt, Reparatur bis Ende der 1950er, Restaurierung 1973–1976."],
+m:"Antonius über der Tür, Maximilian im Namen: der Name rettete die Kirche.",
+a:"Das Adlerpult ist älter als die Kirche: Es stammt von 1449 und kam aus Altenberg.",
+v:"Foto des Adlerpults und die römische Jahreszahl zum Mitrechnen."},
+{id:"schul",t:"Schulstraße: Maxhaus und Filmmuseum",w:"Schulstraße Richtung Westen",
+f:["Name um 1807. Maxhaus = früheres Franziskanerkloster, ab 1805 bis 1831 Lyzeum. Berühmtester Schüler: Heine.","Plaketten erinnern an Heine und Pastor Jääsch, der hier wohnte.","Filmmuseum mit Kino Black Box seit 1993, 2.200 m² Dauerausstellung.","Einziges Filmmuseum in NRW mit der Filmsammlung des Landes."],
+f2:["An den Mauerresten des alten Gefängniszugangs: Plakette für Pastor Jääsch.","Im Innenhof Stele und Stern für Luise Rainer (12.1.1910 Düsseldorf – 30.12.2014 London).","Ausbildung 1927–28 an der Schauspielschule von Louise Dumont und Gustav Lindemann, 1928–1931 am Schauspielhaus.","1935 Vertrag mit MGM, Oscars 1937 („Der große Ziegfeld“) und 1938 („Die gute Erde“)."],
+m:"Luise Rainer: die einzige deutsche Schauspielerin mit Oscar, gleich zweimal hintereinander.",
+a:"Nach Streit mit MGM-Chef Louis B. Mayer war ihre Hollywood-Karriere 1938 vorbei. Sie wurde 104 Jahre alt.",
+v:"Filmplakat „Die gute Erde“ und ein Foto von Luise Rainer mit Oscar."},
+{id:"hetjens",t:"Palais Nesselrode, Hetjens-Museum",w:"Zurück auf der Schulstraße",
+f:["Gebaut um 1685, 1707 von Maria Alexandra von Nesselrode gekauft.","1775–1782 umgebaut und vergrößert; nach 1815 städtisch, ab 1850 Königliche Polizeidirektion.","Im Krieg zerstört, 1964–1968 von Helmut Hentrich nach Plänen von 1775 wieder aufgebaut.","Seit 1969 Hetjens-Museum. Hetjens: geboren 1830 Neusser Straße 6, gestorben 1906 in Aachen."],
+f2:["Sattlerlehre, 1851 nach Aachen, 1860 technischer Direktor der Gasanstalt, 1866 Heirat mit vermögender Witwe.","Testament: Düsseldorf erbt, muss aber binnen eines Jahres ein Museum beginnen (150.000 Goldmark, heute ca. 1,1 Mio. Euro), sonst erbt Köln.","Eröffnung 9. Mai 1909 am Kunstpalast, 1927 Teil des Kunstmuseums, seit 1969 wieder selbständig.","Heinz Ritzerfeld sollte Direktor auf Lebenszeit sein, ging aber 1953 in Ruhestand."],
+m:"„Eine Chronik der Menschheit am Beispiel Keramik“ (Bernd Hakenjos).",
+a:"Hetjens drohte mit Köln als Ersatzerben. Düsseldorf hat sich beeilt.",
+v:"Ein besonders schönes Keramikstück aus der Sammlung als Foto."},
+{id:"citadell",t:"Citadellstraße",w:"Rechts in die Citadellstraße",
+f:["1695 Antoniusstraße, um 1720 Citadellstraße. Fast alle Häuser vom Ende des 17. Jahrhunderts.","Tafel am Maxhaus: 1826 wurde hier Franz Grashof geboren, Ingenieur und VDI-Direktor.","Nr. 7: Polnisches Institut seit 1993, Haus von 1684.","Nr. 2b: Max-Schule, 1695 von Franziskanern gegründet; heutiger Bau 1856 von Anton Schnitzler (auch Goldene Brücke im Hofgarten)."],
+f2:["Heine besuchte die Max-Schule 1804–1807, damals noch Harry.","Nr. 12: Gründerhaus der Brauerei Schumacher, Haus von 1695, Brauerei 1838, älteste Brauerei Düsseldorfs.","Nr. 14: Stadtpalais von Michael Cagnon, 1692–1698 (auch Neanderkirche, Hochaltar St. Lambertus). Inschrift MDCIIC = 1698, renoviert 1979."],
+m:"Die Citadellstraße ist älter als die Carlstadt: Barockhäuser aus der Zeit der Festung.",
+a:"An Nr. 14 steht 1698 als MDCIIC, also 1700 minus 2: eine römische Abkürzung zum Rätseln.",
+v:"Römische Zahl MDCIIC zum Auflösen lassen, Foto des Schumacher-Gründerhauses."},
+{id:"berger",t:"Berger Tor und Bäckerstraße",w:"Ende der Citadellstraße, links in die Bäckerstraße",
+f:["Berger Tor bis 1895, letzter Teil der Stadtbefestigung; mit dem Ratinger Tor das letzte von fünf Toren.","Abriss wegen des erwarteten Verkehrs nach Süden; Bodenmarkierung und Tafel am Stadtmuseum.","Bäckerstraße seit 1807, nach der Militärbäckerei ab 1762.","Palais Spee: Ende 17. Jh., 1806 von Graf Carl-Wilhelm von Spee gekauft; 1963 von der Stadt gekauft, Stadtmuseum."],
+f2:["1977–1991 Erweiterung nach Westen nach Plänen von Niklaus Fritschi (auch Apollo-Theater, Rheinpromenade)."],
+m:"Hier stand das letzte Tor, das für den Verkehr weichen musste.",
+a:"Vom Berger Tor sieht man heute nur noch eine Markierung im Boden.",
+v:"Historisches Foto oder Stich des Berger Tors am heutigen Standort zeigen."},
+{id:"medici",t:"Medici-Platz: Spee-Ehrenmal und Medici-Relief",w:"Anna-Maria-Luisa-de-Medici-Platz (benannt 1988)",
+f:["Graf-Spee-Ehrenmal über dem Gartentor: Vizeadmiral Maximilian Graf von Spee fiel am 8.12.1914 bei den Falklandinseln, mit seinen Söhnen Otto und Heinrich; über 2.200 Tote.","1936 von den Düsseldorfer Jonges enthüllt, von Willi Hoselmann. Hakenkreuze und NS-Zeile 1945 entfernt.","Medici-Relief 1988 von Pino Alessio (1954–2006), Stiftung der Düsseldorfer Weiter.","Anna Maria Luisa de Medici: zweite Frau Jan Wellems, nach seinem Tod 1716 zurück nach Florenz, gestorben 1743."],
+f2:["Motiv aus dem Gemälde „Huldigung an Anna Maria Luisa“ (1691, Stadtmuseum): Arm reicht Schale mit Juwelen und Krone der Toskana.","Jan Wellems Profil auf einem Kissen, der Kurfürstin zugewandt.","Rahmen aus Gewändern der Deutschen Oper am Rhein; Mandoline, Buch und Palette für Musik, Literatur, Kunst.","Florenz erbte ihren Besitz, heute großer Teil der Sammlungen in Uffizien und Palazzo Pitti."],
+m:"Der Graf von Spee hatte mit Düsseldorf nichts zu tun, nur sein Urgroßvater kaufte das Palais.",
+a:"Die Kurfürstin vermachte ihre Schätze Florenz. Wer heute in die Uffizien geht, sieht ein Stück Medici-Erbe.",
+v:"Das Gemälde „Huldigung an Anna Maria Luisa“ neben das Relief halten."},
+{id:"maxplatz",t:"Orangeriestraße und Maxplatz",w:"Weiter zum Maxplatz",
+f:["Orangeriestraße um 1800 benannt nach der Orangerie von 1694–1707 für Zitronen- und Pomeranzenbäume.","Mariensäule 1872 eingeweiht, nach dem Dogma der Unbefleckten Empfängnis (1854); Verein 1859.","Erst war der Grabbeplatz vorgesehen, die preußische Regierung lehnte ab.","Inschrift: „Sancta Maria sine labe concepta, ora pro nobis“."],
+f2:["Im Sockel die Propheten Jeremia, Daniel, Jesaja, Ezechiel.","Am Kapitell Mensch, Adler, Stier, Löwe für die vier Evangelisten; Originale im Kreuzgang der Maxkirche, Kopien von 1965.","Modell Anton Josef Reiss (1835–1900), Ausführung Gottfried Renn (1818–1900)."],
+m:"Die Mariensäule ist das einzige religiöse Denkmal des 19. Jahrhunderts in Düsseldorf.",
+a:"Die Preußen wollten die katholische Säule nicht am Grabbeplatz, also kam sie in die Carlstadt.",
+v:"Nahaufnahme der Evangelistensymbole, Gäste raten lassen, wer wer ist."},
+{id:"bastion",t:"Poststraße und Bastionstraße",w:"Poststraße nach Süden, links in die Bastionstraße",
+f:["Poststraße seit 1831, vorher Düsselstraße. Postbüro der Familie Maurenbrecher kam 1790 hierher.","Bastionstraße ab 1787, benannt nach der Bastion Diemantstein, heute Garten des Stadtmuseums.","Nr. 17 (um 1820): Gnadenmutter von Bert Gerresheim, 2004, für die Familie Hinkel.","Nr. 19: „Versinke Würfel, tauch auf“ von Günther Zins, 2003."],
+f2:["Im Sockel der Madonna das Logo der Bäckerei Hinkel: Küken mit Brezel."],
+m:"Die Bastion gab der Straße den Namen, die Bäckerei der Madonna das Küken.",
+a:"Hinkel heißt junges Huhn, darum trägt die Madonna ein Küken mit Brezel im Sockel.",
+v:"Detailfoto des Sockels mit dem Küken, das übersieht man sonst."},
+{id:"bilksued",t:"Bilker Straße, südlicher Teil",w:"Links in die Bilker Straße",
+f:["Name 1807, nach Bilk (1384 eingemeindet).","Nr. 30 Palais Eynatten, um 1800; erst Charlotte von Goltstein, dann Franz Anton von Eynatten (1801–1859). Wappen über der Tür.","Bis in die 1970er Restaurant „Orangerie“.","Nr. 21: Wilhelm Herchenbach (1818–1889), Lehrer an der Max-Schule, 1849 eigene Privatschule."],
+f2:["Herchenbach unterrichtete 1852–1854 Stephanie von Hohenzollern, spätere Königin von Portugal.","Er unterrichtete auch die Schumann-Kinder während der Konzertreisen; Ehrenbürger, Grab Nordfriedhof."],
+m:"Herchenbach: Lehrer einer künftigen Königin und der Schumann-Kinder.",
+a:"Die Eynattens stammen aus einem Dorf, das heute in Belgien liegt.",
+v:"Wappen der Eynatten groß zeigen."},
+{id:"romantik",t:"Straße der Romantik und Revolution",w:"Bilker Straße nördlich der Bastionstraße",
+f:["Nr. 18 (um 1800): 1822 erste Musikschule Düsseldorfs, Gesangschule von Hermann Süs.","Nr. 15 Schumann-Haus: Schumanns 1852–1854; einziges erhaltenes Wohnhaus der Familie. Erste Tafel 1908, Tondo nach Ernst Rietschel (1846).","Nr. 14: Louise Hensel lebte hier 1819–1822, Relief mit Schlaflied.","Heine-Institut, gegründet 1970: Archiv, Bibliothek, Museum „Romantik und Revolution“."],
+f2:["Palais Wittgenstein (7–9): ab 1790 für Weinhändler Huyssen; 1807 an Kylmann; 1872–1876 Prinz zu Sayn-Wittgenstein.","Tor von Paul Bogus für die Ausstellung 1902, für 600 Goldmark gekauft.","1943 ausgebrannt, 1953 an die Stadt, 1974–1976 wiederhergestellt.","Kammermusiksaal (234 Plätze), Marionettentheater (90 Plätze, seit 1956), Institut français (1950)."],
+m:"Romantik = Schumann, Revolution = Heines Denken, nicht Barrikaden.",
+a:"Der Prinz wohnte nur vier Jahre hier, trotzdem trägt das Palais bis heute seinen Namen.",
+v:"20 Sekunden Schumann abspielen, danach ein Heine-Zitat zur Freiheit."},
+{id:"carlsplatz",t:"Carlsplatz",w:"Abschluss",
+f:["Angelegt 1787, benannt nach Carl Theodor; 1797 aufgefüllt, Exerzierplatz.","Seit 1910 Wochenmarkt, ältester noch betriebener Wochenmarkt Düsseldorfs.","Schreibweisen: Carlsplatz, Carl-Platz, Carlplatz, Karlsplatz, Karl-Platz; seit 2001 amtlich Carlsplatz.","Bunker von 1942 für 5.000 Menschen."],
+f2:["Brunnen 1958 nach Ferdinand Heseding; Lüftungsturm mit Kurfürstenhut; Josua und Kaleb tragen Trauben.","Karlplatz-Theater 1927–1964 (555 Plätze, Carlsplatz 18).","Bunkerkino „Kurbelkiste“ 1950–1968, Vorhang per Handkurbel.","Denkmalgeschützt: Carlsplatz 3 (1790), 4, 6, 6b. An Nr. 19 steht noch „Karl-Platz“."],
+m:"Unter dem Markt der Bunker, auf dem Markt das Leben.",
+a:"Der letzte Film in der Kurbelkiste 1968 war ein britischer FKK-Film: „Sie lebten wie im Paradies“.",
+v:"Foto der alten Schrift „Karl-Platz“ an Nr. 19 und Schreibweisen-Quiz."}
+];
+const V=[
+["Zeitreise-Overlay","Festungsplan mit Zitadelle, Hafen und Bastionen über den heutigen Stadtplan. Am besten gleich an der Hafenstraße."],
+["Römische Zahlen","MDCCXXXVI an der Maxkirche und MDCIIC an der Citadellstraße 14: Gäste rechnen lassen."],
+["Porträtgalerie","Carl Theodor, Jan Wellem und Anna Maria Luisa, Heine, Clara und Robert Schumann, Luise Rainer: ein Bild pro Person."],
+["Vorher und nachher","Palais Nesselrode und Palais Wittgenstein zerstört und heute."],
+["Hörprobe","Schumann vor Bilker Straße 15, Schlaflied „Müde bin ich“ vor Nr. 14."],
+["Schreibweisen-Spiel","Am Carlsplatz die fünf alten Schreibweisen zeigen und raten lassen, welche heute gilt."]
+];
+const O=[
+["Schumann-Museum","Dossier: „seit 2025“. Stadt Düsseldorf: Eröffnung 1.–3. Dezember 2023."],
+["Wohnzeit der Schumanns","Dossier: 1852–1854. Stadt Düsseldorf: 1852–1855."],
+["Heine an der Max-Schule","Dossier: Max-Schule 1804–1807, Lyzeum (Maxhaus) später. Revierpassagen: Lyzeum 1807–1814."],
+["Heine-Institut Hausnummern","Dossier: Bilker Straße 10–12. Visit Düsseldorf: 12–14."],
+["Säkularisation","Dossier: 1804, Umbenennung ab 1805. Andere Quellen sprechen von 1803."]
+];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const K=["Festung, Zitadelle","Erster Hafen","Zum Schiffchen","Franziskaner kommen","Haus Poln. Institut, Max-Schule","Maxkirche fertig","Kunstakademie","Carlstadt entsteht","Säkularisation, St. Maximilian","Brauerei Schumacher","Schumanns, Bilker Str. 15","Mariensäule","Berger Tor abgerissen","Bunker Carlsplatz","Hetjens im Palais","Romantik und Revolution"];
+const Z={akademie:[["1709–13","Kriegskommissariat"],["1752","Arresthaus"],["1763","Krahes Zeichenschule"],["1777","Kunstakademie"],["1782–1810","Akademie im Palais"],["1831","Dammstraße"],["1848","Lassalle in Haft"]],
+hafen:[["um 1620","Ältester Hafen"],["1628","Zum Schiffchen"],["um 1795","Franziskusstraße"],["um 1990","Becken nachgebildet"],["2024","Restaurant leer"],["2027","Wiedereröffnung geplant"]],
+maxkirche:[["1449","Adlerpult"],["1651","Franziskaner kommen"],["1661","Kloster fertig"],["1668","Erste Kirche"],["1735–36","Neubau"],["1737","Erster Gottesdienst"],["1805","St. Maximilian"],["1973–76","Restaurierung"]],
+schul:[["um 1807","Name Schulstraße"],["1805–1831","Lyzeum im Kloster"],["1910","Luise Rainer geboren"],["1937 · 1938","Zwei Oscars"],["1993","Filmmuseum"],["2014","Rainer stirbt"]],
+hetjens:[["um 1685","Palais gebaut"],["1707","Nesselrode kauft"],["1775–82","Umbau"],["1850","Polizeidirektion"],["1906","Hetjens stirbt"],["1909","Museum eröffnet"],["1964–68","Wiederaufbau"],["1969","Hetjens im Palais"]],
+citadell:[["1684","Haus Poln. Institut"],["1692–98","Haus Nr. 14 Cagnon"],["1695","Antoniusstraße, Max-Schule"],["um 1720","Citadellstraße"],["1804–07","Heine an der Max-Schule"],["1826","Grashof geboren"],["1838","Brauerei Schumacher"],["1856","Neubau Max-Schule"]],
+berger:[["Ende 17. Jh.","Palais Spee"],["1762","Militärbäckerei"],["1806","Graf Spee kauft"],["1807","Name Bäckerstraße"],["1895","Berger Tor fällt"],["1963","Stadtmuseum"],["1977–91","Erweiterung"]],
+medici:[["1691","Huldigungsgemälde"],["1716","Jan Wellem stirbt"],["1743","Kurfürstin stirbt"],["1914","Seeschlacht Falklands"],["1936","Spee-Ehrenmal"],["1988","Medici-Relief, Platzname"]],
+maxplatz:[["1694–1707","Orangerie"],["1854","Dogma"],["1859","Verein Mariensäule"],["1872","Säule eingeweiht"],["1965","Evangelisten-Kopien"]],
+bastion:[["1787","Bastionstraße"],["1790","Postbüro"],["um 1820","Haus Nr. 17"],["1831","Name Poststraße"],["2003","Würfel von Zins"],["2004","Madonna Gerresheim"]],
+bilksued:[["1384","Bilk eingemeindet"],["um 1800","Palais Eynatten"],["1807","Name Bilker Straße"],["1846","Herchenbach Lehrer"],["1849","Eigene Privatschule"],["1852–54","Prinzessin Stephanie"],["1970er","Restaurant Orangerie"]],
+romantik:[["1790","Palais Wittgenstein"],["1819–22","Louise Hensel"],["1822","Erste Musikschule"],["1852–54","Schumanns"],["1872–76","Prinz Wittgenstein"],["1902","Tor von Bogus"],["1970","Heine-Institut"],["2020","Straßenschild"]],
+carlsplatz:[["1787","Platz angelegt"],["1797","Exerzierplatz"],["1910","Wochenmarkt"],["1927–64","Karlplatz-Theater"],["1942","Bunker"],["1950–68","Kurbelkiste"],["1958","Brunnen"],["2001","Wieder mit C"]]};
+const zs=a=>a.map(x=>`<div><b>${e(x[0])}</b><span>${e(x[1])}</span></div>`).join('');
+const li=a=>a.map(x=>`<li tabindex="0">${e(x)}</li>`).join('');
+document.getElementById('zs').innerHTML=zs(T.map((r,i)=>[r[0],K[i]]));
+document.getElementById('time').innerHTML=T.map(r=>`<div class="trow"><b>${e(r[0])}</b><span>${e(r[1])}</span></div>`).join('');
+document.getElementById('list').innerHTML=S.map((s,i)=>`<article class="st" id="${s.id}"><div class="num">${i+1}</div><div><h3>${e(s.t)}</h3><div class="where">${e(s.w)}</div>${Z[s.id]?`<div class="zs">${zs(Z[s.id])}</div>`:''}<div class="cols"><div class="box"><h4>Kernfakten</h4><ul>${li(s.f)}</ul></div>${s.f2.length?`<div class="box"><h4>Hintergrund</h4><ul>${li(s.f2)}</ul></div>`:''}<div class="box"><h4>Anekdote</h4><p style="margin:0">${e(s.a)}</p></div><div class="box"><h4>Auf dem iPad zeigen</h4><p style="margin:0">${e(s.v)}</p></div></div><p class="merk">${e(s.m)}</p></div></article>`).join('');
+document.getElementById('vis').innerHTML=V.map(v=>`<div class="box"><h4>${e(v[0])}</h4><p style="margin:0">${e(v[1])}</p></div>`).join('');
+document.getElementById('open').innerHTML=O.map(o=>`<div class="warn"><b>${e(o[0])}</b> ${e(o[1])}</div>`).join('');
+document.getElementById('nav').innerHTML=[["zeit","Zeitleiste"],["intro","Stadtteil"],...S.map((s,i)=>[s.id,(i+1)+" "+s.t.split(':')[0].split(',')[0]]),["visual","Visualisierungen"],["offen","Abweichungen"]].map(n=>`<a href="#${n[0]}">${e(n[1])}</a>`).join('');
+const b=document.getElementById('hideBtn');
+b.addEventListener('click',()=>{const h=document.body.classList.toggle('hide');b.textContent=h?'Fakten wieder zeigen':'Fakten verdecken zum Üben'});
+}
+</script>
+</body>
+</html>
