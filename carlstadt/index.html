@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carlstadt-Tour lernen</title>
-<meta name="claude:search" content="Lernseite für einen Stadtrundgang durch die Düsseldorfer Carlstadt. Zeigt eine Routenskizze, dreizehn Stationen mit Kernfakten, Hintergrund, Merksätzen, Anekdoten, Ideen für Bilder auf dem Tablet und je einem Zeitstrahl mit Stichwörtern, dazu ein Gesamt-Zeitstrahl und Quellenvergleich. Ähnlich einem Führungsskript oder Spickzettel für Stadtführer.">
+<meta name="claude:search" content="Zweisprachige (Deutsch/Spanisch) durchsuchbare Lernseite für einen Stadtrundgang durch die Düsseldorfer Carlstadt. Zeigt eine Routenskizze, dreizehn Stationen mit Kernfakten, Hintergrund, Merksätzen, Anekdoten, Ideen für Bilder auf dem Tablet und je einem Zeitstrahl mit Stichwörtern, dazu ein Gesamt-Zeitstrahl und Quellenvergleich. Ähnlich einem Führungsskript oder Spickzettel für Stadtführer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -62,20 +62,36 @@ body.hide .box ul li{color:transparent;text-shadow:0 0 9px var(--soft)}
 body.hide .box ul li:hover,body.hide .box ul li:focus{color:inherit;text-shadow:none}
 .src a{color:var(--ink)}
 .src li{margin:6px 0;font-size:15px}
+.tools{background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.lang{display:flex;gap:0}.lang button{min-width:56px;border-radius:0;background:var(--bg);color:var(--ink)}
+.lang button:first-child{border-radius:10px 0 0 10px}.lang button:last-child{border-radius:0 10px 10px 0}
+.lang button[aria-pressed=true]{background:var(--blue);color:#fff}
+#q{flex:1 1 260px;font:16px "Source Sans 3",sans-serif;min-height:44px;padding:8px 14px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+#q:focus{outline:3px solid var(--red);outline-offset:1px}
+#hits{font-size:15px;color:var(--soft);min-width:9em}
+.up{text-align:right;margin:18px 0 0}.up a{display:inline-block;color:var(--ink);font-weight:600;text-decoration:none;padding:10px 14px;border-radius:10px;background:var(--card);min-height:44px}
+.up a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hidden{display:none!important}
 footer{padding:30px 0;color:var(--soft);font-size:14px}
 @media(max-width:760px){header .wrap{grid-template-columns:minmax(0,1fr)}.st{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
+<div class="tools" id="top"><div class="wrap">
+<div class="lang" role="group" aria-label="Sprache / Idioma"><button type="button" id="l-de" aria-pressed="true">DE</button><button type="button" id="l-es" aria-pressed="false">ES</button></div>
+<input type="search" id="q" placeholder="Auf dieser Seite suchen…" aria-label="Auf dieser Seite suchen">
+<span id="hits" aria-live="polite"></span>
+</div></div>
 <header>
 <div class="wrap">
 <div>
-<h1>Die Carlstadt: Festung, Franziskaner, Romantik</h1>
-<p>Lernskript nach dem Tourkonzept von Dietmar Schönhoff (Oktober 2026). 90 Minuten von der Tourist-Information bis zum Carlsplatz. Zu jeder Station: Kernfakten, Hintergrund, Merksatz, Anekdote und was du auf dem iPad zeigst.</p>
+<h1 data-i18n="h1">Die Carlstadt: Festung, Franziskaner, Romantik</h1>
+<p data-i18n="lead">Lernskript nach dem Tourkonzept von Dietmar Schönhoff (Oktober 2026). 90 Minuten von der Tourist-Information bis zum Carlsplatz. Zu jeder Station: Kernfakten, Hintergrund, Merksatz, Anekdote und was du auf dem iPad zeigst.</p>
 <div class="kf">
-<div><b>1787</b><span>Carl Theodor erlaubt die Bebauung</span></div>
-<div><b>45 ha</b><span>kleinster Stadtteil, 2.207 Einwohner</span></div>
-<div><b>90 Min.</b><span>13 Stationen</span></div>
+<div><b>1787</b><span data-i18n="kf1">Carl Theodor erlaubt die Bebauung</span></div>
+<div><b>45 ha</b><span data-i18n="kf2">kleinster Stadtteil, 2.207 Einwohner</span></div>
+<div><b data-i18n="kf3b">90 Min.</b><span data-i18n="kf3">13 Stationen</span></div>
 </div>
 </div>
 <svg class="map" viewBox="0 0 520 400" role="img" aria-label="Routenskizze der Carlstadt mit dreizehn Stationen">
@@ -89,7 +105,7 @@ footer{padding:30px 0;color:var(--soft);font-size:14px}
 <path d="M95 345 C160 300 150 260 210 300" stroke="#4a9bd6" stroke-width="10" fill="none" stroke-linecap="round" opacity=".8"/>
 <polyline points="300,40 250,70 205,95 165,120 110,112 140,160 190,195 170,240 120,262 200,282 245,325 330,315 335,225 385,140" fill="none" stroke="#d1001f" stroke-width="4" stroke-dasharray="8 6"/>
 <g font-family="Fraunces" font-size="13" text-anchor="middle" fill="#fff"><circle cx="250" cy="70" r="12" fill="#d1001f"/><text x="250" y="75">1</text><circle cx="205" cy="95" r="12" fill="#d1001f"/><text x="205" y="100">2</text><circle cx="165" cy="120" r="12" fill="#d1001f"/><text x="165" y="125">3</text><circle cx="110" cy="112" r="12" fill="#d1001f"/><text x="110" y="117">4</text><circle cx="140" cy="160" r="12" fill="#d1001f"/><text x="140" y="165">5</text><circle cx="190" cy="195" r="12" fill="#d1001f"/><text x="190" y="200">6</text><circle cx="170" cy="240" r="12" fill="#d1001f"/><text x="170" y="245">7</text><circle cx="120" cy="262" r="12" fill="#d1001f"/><text x="120" y="267">8</text><circle cx="200" cy="282" r="12" fill="#d1001f"/><text x="200" y="287">9</text><circle cx="245" cy="325" r="12" fill="#d1001f"/><text x="245" y="330">10</text><circle cx="330" cy="315" r="12" fill="#d1001f"/><text x="330" y="320">11</text><circle cx="335" cy="225" r="12" fill="#d1001f"/><text x="335" y="230">12</text><circle cx="385" cy="140" r="12" fill="#d1001f"/><text x="385" y="145">13</text></g>
-<text x="508" y="392" fill="#8fb0d0" font-size="11" text-anchor="end" font-family="Source Sans 3">Skizze, nicht maßstabsgetreu</text>
+<text x="508" y="392" fill="#8fb0d0" font-size="11" text-anchor="end" font-family="Source Sans 3" data-i18n="sk">Skizze, nicht maßstabsgetreu</text>
 </svg>
 </div>
 </header>
@@ -98,41 +114,41 @@ footer{padding:30px 0;color:var(--soft);font-size:14px}
 
 <main>
 <section id="zeit"><div class="wrap">
-<h2>Die Carlstadt im Zeitstrahl</h2>
+<h2 data-i18n="h_zeit">Die Carlstadt im Zeitstrahl</h2>
 <div class="zs big" id="zs"></div>
-<details class="more"><summary>Ausführlich mit Erklärungen</summary><div class="time" id="time"></div></details>
+<details class="more"><summary data-i18n="sum">Ausführlich mit Erklärungen</summary><div class="time" id="time"></div></details>
 </div></section>
 
 <section id="intro"><div class="wrap">
-<h2>Zu Beginn: der Stadtteil</h2>
+<h2 data-i18n="h_intro">Zu Beginn: der Stadtteil</h2>
 <div class="cols">
-<div class="box"><h4>Name</h4><ul><li tabindex="0">Kurfürst Carl Theodor (1724–1799), seit 31.12.1742 als Carl IV. Kurfürst von der Pfalz und Herzog von Jülich-Berg.</li><li tabindex="0">Seit 30.12.1777 als Carl II. auch Kurfürst von Bayern, Regierungssitz von Mannheim nach München.</li><li tabindex="0">1787 Zustimmung zur Bebauung des Festungsgeländes „Auf der Zitadelle“.</li><li tabindex="0">Seit 2001 amtlich wieder mit C.</li></ul></div>
-<div class="box"><h4>Zahlen</h4><ul><li tabindex="0">45 ha, kleinster Stadtteil; 2.207 Einwohner (31.12.2025).</li><li tabindex="0">Vergleich: Hafen hat nur 408 Einwohner, ist aber mit 375 ha über 8-mal so groß.</li><li tabindex="0">Eine Grundschule (Citadellstraße), zwei Kitas.</li><li tabindex="0">Rund 25 Galerien und 12 Antiquitätenläden.</li></ul></div>
-<div class="box"><h4>Grenzen</h4><ul><li tabindex="0">Westen: Akademie-, Hafen-, Schulstraße, dann Rhein.</li><li tabindex="0">Osten: Kasernenstraße. Süden: Haroldstraße.</li><li tabindex="0">Norden: Grabenstraße, nördl. Carlsplatz, Bergerstraße, Hafenstraße.</li></ul></div>
-<div class="box"><h4>Institute und Museen</h4><ul><li tabindex="0">Heine-Institut, Instytut Polski, Institut français.</li><li tabindex="0">Hetjens, Filmmuseum, Schumann-Haus, Stadtmuseum, Marionettentheater. Alle liegen an der Route.</li></ul></div>
+<div class="box" data-i18n="box1"><h4>Name</h4><ul><li tabindex="0">Kurfürst Carl Theodor (1724–1799), seit 31.12.1742 als Carl IV. Kurfürst von der Pfalz und Herzog von Jülich-Berg.</li><li tabindex="0">Seit 30.12.1777 als Carl II. auch Kurfürst von Bayern, Regierungssitz von Mannheim nach München.</li><li tabindex="0">1787 Zustimmung zur Bebauung des Festungsgeländes „Auf der Zitadelle“.</li><li tabindex="0">Seit 2001 amtlich wieder mit C.</li></ul></div>
+<div class="box" data-i18n="box2"><h4>Zahlen</h4><ul><li tabindex="0">45 ha, kleinster Stadtteil; 2.207 Einwohner (31.12.2025).</li><li tabindex="0">Vergleich: Hafen hat nur 408 Einwohner, ist aber mit 375 ha über 8-mal so groß.</li><li tabindex="0">Eine Grundschule (Citadellstraße), zwei Kitas.</li><li tabindex="0">Rund 25 Galerien und 12 Antiquitätenläden.</li></ul></div>
+<div class="box" data-i18n="box3"><h4>Grenzen</h4><ul><li tabindex="0">Westen: Akademie-, Hafen-, Schulstraße, dann Rhein.</li><li tabindex="0">Osten: Kasernenstraße. Süden: Haroldstraße.</li><li tabindex="0">Norden: Grabenstraße, nördl. Carlsplatz, Bergerstraße, Hafenstraße.</li></ul></div>
+<div class="box" data-i18n="box4"><h4>Institute und Museen</h4><ul><li tabindex="0">Heine-Institut, Instytut Polski, Institut français.</li><li tabindex="0">Hetjens, Filmmuseum, Schumann-Haus, Stadtmuseum, Marionettentheater. Alle liegen an der Route.</li></ul></div>
 </div>
 <div id="bild-intro"></div>
 </div></section>
 
 <section id="stationen"><div class="wrap">
-<h2>Die Stationen</h2>
+<h2 data-i18n="h_st">Die Stationen</h2>
 <p><button id="hideBtn" type="button">Fakten verdecken zum Üben</button></p>
 <div id="list"></div>
 </div></section>
 
 <section id="visual"><div class="wrap">
-<h2>Visualisierungen während der Tour</h2>
+<h2 data-i18n="h_vis">Visualisierungen während der Tour</h2>
 <div class="cols" id="vis"></div>
 </div></section>
 
 <section id="offen"><div class="wrap">
-<h2>Dossier und andere Quellen im Vergleich</h2>
-<p>Hier weicht das Dossier von anderen Quellen ab. Auf der Tour vorsichtig formulieren.</p>
+<h2 data-i18n="h_off">Dossier und andere Quellen im Vergleich</h2>
+<p data-i18n="off_p">Hier weicht das Dossier von anderen Quellen ab. Auf der Tour vorsichtig formulieren.</p>
 <div id="open"></div>
 </div></section>
 </main>
-<section id="nachweis"><div class="wrap"><h2>Bildnachweise</h2><ul class="nach" id="nach"></ul></div></section>
-<footer><div class="wrap">Stand 13.12.2026. Grundlage: „Führung durch die Carlstadt“, © Dietmar Schönhoff, Oktober 2026. Ergänzungen aus Stadtarchiv, Stadt Düsseldorf, KuLaDig und Schumann-Portal sind markiert.</div></footer>
+<section id="nachweis"><div class="wrap"><h2 data-i18n="h_nach">Bildnachweise</h2><ul class="nach" id="nach"></ul></div></section>
+<footer><div class="wrap" data-i18n="foot">Stand 13.12.2026. Grundlage: „Führung durch die Carlstadt“, © Dietmar Schönhoff, Oktober 2026. Ergänzungen aus Stadtarchiv, Stadt Düsseldorf, KuLaDig und Schumann-Portal sind markiert.</div></footer>
 
 <script>
 {
@@ -266,18 +282,222 @@ romantik:[["1790","Palais Wittgenstein"],["1819–22","Louise Hensel"],["1822","
 carlsplatz:[["1787","Platz angelegt"],["1797","Exerzierplatz"],["1910","Wochenmarkt"],["1927–64","Karlplatz-Theater"],["1942","Bunker"],["1950–68","Kurbelkiste"],["1958","Brunnen"],["2001","Wieder mit C"]]};
 const zs=a=>a.map(x=>`<div><b>${e(x[0])}</b><span>${e(x[1])}</span></div>`).join('');
 const B={"intro": [{"src": "https://d8j0ntlcm91z4.cloudfront.net/user_3N4hqcyUP9C1FS8mdt4M2HazrA8/hf_20261213_091741_99af954f-fd64-4931-b57e-da0069ff657f.png", "cap": "Spicker 0: Die Carlstadt", "q": "Schaubild, KI-generiert (GPT Image 2 über Higgsfield); Inhalte nach dem Tourkonzept von Dietmar Schönhoff", "l": ""}, {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pompeo_Girolamo_Batoni_-_Kurf%C3%BCrst_Karl_Theodor_von_der_Pfalz_-_181_-_Bavarian_State_Painting_Collections.jpg?width=1000", "cap": "Kurfürst Carl Theodor, gemalt von Pompeo Batoni, 1775", "q": "Pompeo Batoni, gemeinfrei, Wikimedia Commons", "l": "https://commons.wikimedia.org/wiki/File:Pompeo_Girolamo_Batoni_-_Kurf%C3%BCrst_Karl_Theodor_von_der_Pfalz_-_181_-_Bavarian_State_Painting_Collections.jpg"}], "akademie": [{"src": "https://d8j0ntlcm91z4.cloudfront.net/user_3N4hqcyUP9C1FS8mdt4M2HazrA8/hf_20261213_091535_54ea0525-b679-4e49-b987-9736cd518f24.png", "cap": "Spicker 1: Akademiestraße", "q": "Schaubild, KI-generiert (GPT Image 2 über Higgsfield); Inhalte nach dem Tourkonzept von Dietmar Schönhoff", "l": ""}, {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Bildnis_Lambert_Krahe%2C_Johann_Georg_Edlinger_%281741%E2%80%931819%29%2C_%C3%96l_auf_Leinwand%2C_ca._1780%2C_Museum_Kunstpalast_Ankauf_2025.jpg?width=1000", "cap": "Lambert Krahe, Gründer der Zeichenschule, um 1780", "q": "Johann Georg Edlinger, gemeinfrei, Wikimedia Commons", "l": "https://commons.wikimedia.org/wiki/File:Bildnis_Lambert_Krahe%2C_Johann_Georg_Edlinger_%281741%E2%80%931819%29%2C_%C3%96l_auf_Leinwand%2C_ca._1780%2C_Museum_Kunstpalast_Ankauf_2025.jpg"}, {"src": "https://d8j0ntlcm91z4.cloudfront.net/user_3N4hqcyUP9C1FS8mdt4M2HazrA8/hf_20261213_101922_432e4ccb-c3cf-4823-950d-65cdaf499d92.png", "cap": "So könnte es ausgesehen haben: der Malstock-Vorfall im Zeichensaal (Illustration)", "q": "KI-generiert (GPT Image 2 über Higgsfield), kein historisches Dokument", "l": ""}], "hafen": [{"src": "https://d8j0ntlcm91z4.cloudfront.net/user_3N4hqcyUP9C1FS8mdt4M2HazrA8/hf_20261213_091700_c3bdf185-c92f-415c-8671-dc2dbae97c4c.png", "cap": "Spicker 2: Hafenstraße", "q": "Schaubild, KI-generiert (GPT Image 2 über Higgsfield); Inhalte nach dem Tourkonzept von Dietmar Schönhoff", "l": ""}, {"src": "https://d8j0ntlcm91z4.cloudfront.net/user_3N4hqcyUP9C1FS8mdt4M2HazrA8/hf_20261213_101922_c4ccb81d-43a2-49a4-99eb-068f62bcc0e6.png", "cap": "So könnte der alte Hafen um 1700 ausgesehen haben (Illustration)", "q": "KI-generiert (GPT Image 2 über Higgsfield), kein historisches Dokument", "l": ""}], "maxkirche": [{"src": "https://d8j0ntlcm91z4.cloudfront.net/user_3N4hqcyUP9C1FS8mdt4M2HazrA8/hf_20261213_091700_bc7c29bc-0de2-4e4e-907b-46dc28605471.png", "cap": "Spicker 3: Maxkirche", "q": "Schaubild, KI-generiert (GPT Image 2 über Higgsfield); Inhalte nach dem Tourkonzept von Dietmar Schönhoff", "l": ""}, {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/D%C3%BCsseldorf%2C_Maxkirche%2C_Portal.jpg?width=1000", "cap": "Portal der Maxkirche, Aufnahme 1909", "q": "unbekannt, gemeinfrei, Wikimedia Commons", "l": "https://commons.wikimedia.org/wiki/File:D%C3%BCsseldorf%2C_Maxkirche%2C_Portal.jpg"}], "schul": [{"src": "https://d8j0ntlcm91z4.cloudfront.net/user_3N4hqcyUP9C1FS8mdt4M2HazrA8/hf_20261213_091737_2d9d9ee1-5a49-4b8c-ba24-5e78aa911a0a.png", "cap": "Spicker 4: Schulstraße", "q": "Schaubild, KI-generiert (GPT Image 2 über Higgsfield); Inhalte nach dem Tourkonzept von Dietmar Schönhoff", "l": ""}, {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Luise_Rainer%2C_ca._1937.jpg?width=1000", "cap": "Luise Rainer, um 1937", "q": "László Willinger, gemeinfrei, Wikimedia Commons", "l": "https://commons.wikimedia.org/wiki/File:Luise_Rainer%2C_ca._1937.jpg"}], "hetjens": [{"src": "https://d8j0ntlcm91z4.cloudfront.net/user_3N4hqcyUP9C1FS8mdt4M2HazrA8/hf_20261213_091815_01846272-fd93-4959-82d8-5659755d4d0e.png", "cap": "Spicker 5: Palais Nesselrode", "q": "Schaubild, KI-generiert (GPT Image 2 über Higgsfield); Inhalte nach dem Tourkonzept von Dietmar Schönhoff", "l": ""}, {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Palais_Nesselrode_an_der_Schulstra%C3%9Fe%2C_Foto%2C_um_1910.jpg?width=1000", "cap": "Palais Nesselrode an der Schulstraße, um 1910", "q": "unbekannt, gemeinfrei, Wikimedia Commons", "l": "https://commons.wikimedia.org/wiki/File:Palais_Nesselrode_an_der_Schulstra%C3%9Fe%2C_Foto%2C_um_1910.jpg"}, {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Laurenz_Heinrich_Hetjens.jpg?width=1000", "cap": "Laurenz Heinrich Hetjens, 1865", "q": "unbekannt, gemeinfrei, Wikimedia Commons", "l": "https://commons.wikimedia.org/wiki/File:Laurenz_Heinrich_Hetjens.jpg"}], "citadell": [{"src": "https://d8j0ntlcm91z4.cloudfront.net/user_3N4hqcyUP9C1FS8mdt4M2HazrA8/hf_20261213_091815_faf46ab1-4282-4083-8f31-cb81d0ffcd5d.png", "cap": "Spicker 6: Citadellstraße", "q": "Schaubild, KI-generiert (GPT Image 2 über Higgsfield); Inhalte nach dem Tourkonzept von Dietmar Schönhoff", "l": ""}, {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/D%C3%BCsseldorf%2C_Zitadellstra%C3%9Fe%2C_Gasthaus_%22Im_Sonnenaufgang%22.jpg?width=1000", "cap": "Citadellstraße, Gasthaus „Im Sonnenaufgang“, vor 1911", "q": "unbekannt, gemeinfrei, Wikimedia Commons", "l": "https://commons.wikimedia.org/wiki/File:D%C3%BCsseldorf%2C_Zitadellstra%C3%9Fe%2C_Gasthaus_%22Im_Sonnenaufgang%22.jpg"}], "berger": [{"src": "https://d8j0ntlcm91z4.cloudfront.net/user_3N4hqcyUP9C1FS8mdt4M2HazrA8/hf_20261213_091848_e606105f-8d52-4455-8107-8c60bd8ab12f.png", "cap": "Spicker 7: Berger Tor", "q": "Schaubild, KI-generiert (GPT Image 2 über Higgsfield); Inhalte nach dem Tourkonzept von Dietmar Schönhoff", "l": ""}, {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Berger_Tor_D%C3%BCsseldorf-Carlstadt_um_1890_Julius_S%C3%B6hn.jpg?width=1000", "cap": "Das Berger Tor um 1890, kurz vor dem Abriss", "q": "Julius Söhn, gemeinfrei, Wikimedia Commons", "l": "https://commons.wikimedia.org/wiki/File:Berger_Tor_D%C3%BCsseldorf-Carlstadt_um_1890_Julius_S%C3%B6hn.jpg"}], "medici": [{"src": "https://d8j0ntlcm91z4.cloudfront.net/user_3N4hqcyUP9C1FS8mdt4M2HazrA8/hf_20261213_091920_1ed0d029-01a2-4c6c-bcb5-61bbdb4343fa.png", "cap": "Spicker 8: Medici-Platz", "q": "Schaubild, KI-generiert (GPT Image 2 über Higgsfield); Inhalte nach dem Tourkonzept von Dietmar Schönhoff", "l": ""}, {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Jan_frans_van_douven%2C_anna_maria_luisa_de%27_medici%2C_1699.jpg?width=1000", "cap": "Anna Maria Luisa de Medici, gemalt von Jan Frans van Douven, 1699", "q": "Foto: Francesco Bini, CC BY-SA 4.0, Wikimedia Commons", "l": "https://commons.wikimedia.org/wiki/File:Jan_frans_van_douven%2C_anna_maria_luisa_de%27_medici%2C_1699.jpg"}, {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Maximilian_von_Spee_uncropped.jpg?width=1000", "cap": "Vizeadmiral Maximilian Graf von Spee, 1914", "q": "Ferdinand Urbahns, gemeinfrei, Wikimedia Commons", "l": "https://commons.wikimedia.org/wiki/File:Maximilian_von_Spee_uncropped.jpg"}], "maxplatz": [{"src": "https://d8j0ntlcm91z4.cloudfront.net/user_3N4hqcyUP9C1FS8mdt4M2HazrA8/hf_20261213_092111_c5acb28b-1fc3-4c21-99d1-6364d09205f2.png", "cap": "Spicker 9: Maxplatz", "q": "Schaubild, KI-generiert (GPT Image 2 über Higgsfield); Inhalte nach dem Tourkonzept von Dietmar Schönhoff", "l": ""}, {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/D%C3%BCsseldorf_-_Maxplatz_-_Mariens%C3%A4ule_01_ies.jpg?width=1000", "cap": "Die Mariensäule auf dem Maxplatz, 2012", "q": "Frank Vincentz, CC BY-SA 3.0, Wikimedia Commons", "l": "https://commons.wikimedia.org/wiki/File:D%C3%BCsseldorf_-_Maxplatz_-_Mariens%C3%A4ule_01_ies.jpg"}], "bastion": [{"src": "https://d8j0ntlcm91z4.cloudfront.net/user_3N4hqcyUP9C1FS8mdt4M2HazrA8/hf_20261213_092001_fca0bebb-828b-455c-90b4-fea0e7230e83.png", "cap": "Spicker 10: Post- und Bastionstraße", "q": "Schaubild, KI-generiert (GPT Image 2 über Higgsfield); Inhalte nach dem Tourkonzept von Dietmar Schönhoff", "l": ""}, {"src": "https://d8j0ntlcm91z4.cloudfront.net/user_3N4hqcyUP9C1FS8mdt4M2HazrA8/hf_20261213_102011_8ca887d1-bf9f-473e-a69e-1ac208d20395.png", "cap": "So könnte die Südseite der Festung um 1790 ausgesehen haben (Illustration)", "q": "KI-generiert (GPT Image 2 über Higgsfield), kein historisches Dokument", "l": ""}], "bilksued": [{"src": "https://d8j0ntlcm91z4.cloudfront.net/user_3N4hqcyUP9C1FS8mdt4M2HazrA8/hf_20261213_092001_2fbaf682-4c13-474f-812f-95d42895fb2e.png", "cap": "Spicker 11: Bilker Straße Süd", "q": "Schaubild, KI-generiert (GPT Image 2 über Higgsfield); Inhalte nach dem Tourkonzept von Dietmar Schönhoff", "l": ""}, {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Wilhelm_Herchenbach.jpg?width=1000", "cap": "Wilhelm Herchenbach", "q": "unbekannt, gemeinfrei, Wikimedia Commons", "l": "https://commons.wikimedia.org/wiki/File:Wilhelm_Herchenbach.jpg"}], "romantik": [{"src": "https://d8j0ntlcm91z4.cloudfront.net/user_3N4hqcyUP9C1FS8mdt4M2HazrA8/hf_20261213_092038_2ef81f18-d72a-4554-bdf5-0725f6e4f4d8.png", "cap": "Spicker 12: Romantik und Revolution", "q": "Schaubild, KI-generiert (GPT Image 2 über Higgsfield); Inhalte nach dem Tourkonzept von Dietmar Schönhoff", "l": ""}, {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Schumann-photo1850.jpg?width=1000", "cap": "Robert und Clara Schumann, Daguerreotypie 1850", "q": "Johann Anton Völlner, gemeinfrei, Wikimedia Commons", "l": "https://commons.wikimedia.org/wiki/File:Schumann-photo1850.jpg"}, {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Heinrich_Heine-Oppenheim.jpg?width=1000", "cap": "Heinrich Heine, gemalt von Moritz Daniel Oppenheim, 1831", "q": "Moritz Daniel Oppenheim, gemeinfrei, Wikimedia Commons", "l": "https://commons.wikimedia.org/wiki/File:Heinrich_Heine-Oppenheim.jpg"}], "carlsplatz": [{"src": "https://d8j0ntlcm91z4.cloudfront.net/user_3N4hqcyUP9C1FS8mdt4M2HazrA8/hf_20261213_092037_492a29e4-c007-4026-acd0-1b54ca209417.png", "cap": "Spicker 13: Carlsplatz", "q": "Schaubild, KI-generiert (GPT Image 2 über Higgsfield); Inhalte nach dem Tourkonzept von Dietmar Schönhoff", "l": ""}, {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Skizze_einer_zum_franz%C3%B6sischen_Neujahrsfest_im_September_1797_auf_dem_Karlplatz_in_D%C3%BCsseldorf_aufgestellten_Pyramide%2C_Entwurf_Erb.jpg?width=1000", "cap": "Joseph Erbs Pyramide für das französische Neujahrsfest auf dem Karlplatz, 1797", "q": "Johann Joseph Erb, gemeinfrei, Wikimedia Commons", "l": "https://commons.wikimedia.org/wiki/File:Skizze_einer_zum_franz%C3%B6sischen_Neujahrsfest_im_September_1797_auf_dem_Karlplatz_in_D%C3%BCsseldorf_aufgestellten_Pyramide%2C_Entwurf_Erb.jpg"}]};
-const gal=k=>B[k]?`<details class="bilder"><summary>Bilder zeigen (${B[k].length})</summary><div class="gal">${B[k].map(b=>`<figure><img loading="lazy" src="${e(b.src)}" alt="${e(b.cap)}"><figcaption>${e(b.cap)}<small>${e(b.q)}</small></figcaption></figure>`).join('')}</div></details>`:'';
 const li=a=>a.map(x=>`<li tabindex="0">${e(x)}</li>`).join('');
-document.getElementById('zs').innerHTML=zs(T.map((r,i)=>[r[0],K[i]]));
-document.getElementById('time').innerHTML=T.map(r=>`<div class="trow"><b>${e(r[0])}</b><span>${e(r[1])}</span></div>`).join('');
-document.getElementById('list').innerHTML=S.map((s,i)=>`<article class="st" id="${s.id}"><div class="num">${i+1}</div><div><h3>${e(s.t)}</h3><div class="where">${e(s.w)}</div>${Z[s.id]?`<div class="zs">${zs(Z[s.id])}</div>`:''}<div class="cols"><div class="box"><h4>Kernfakten</h4><ul>${li(s.f)}</ul></div>${s.f2.length?`<div class="box"><h4>Hintergrund</h4><ul>${li(s.f2)}</ul></div>`:''}<div class="box"><h4>Anekdote</h4><p style="margin:0">${e(s.a)}</p></div><div class="box"><h4>Auf dem iPad zeigen</h4><p style="margin:0">${e(s.v)}</p></div></div><p class="merk">${e(s.m)}</p>${gal(s.id)}</div></article>`).join('');
-document.getElementById('vis').innerHTML=V.map(v=>`<div class="box"><h4>${e(v[0])}</h4><p style="margin:0">${e(v[1])}</p></div>`).join('');
-document.getElementById('open').innerHTML=O.map(o=>`<div class="warn"><b>${e(o[0])}</b> ${e(o[1])}</div>`).join('');
-document.getElementById('nav').innerHTML=[["zeit","Zeitleiste"],["intro","Stadtteil"],...S.map((s,i)=>[s.id,(i+1)+" "+s.t.split(':')[0].split(',')[0]]),["visual","Visualisierungen"],["offen","Abweichungen"],["nachweis","Bildnachweise"]].map(n=>`<a href="#${n[0]}">${e(n[1])}</a>`).join('');
-document.getElementById('bild-intro').innerHTML=gal('intro');
-document.getElementById('nach').innerHTML=Object.values(B).flat().map(b=>`<li>${e(b.cap)}: ${e(b.q)}${b.l?` (<a href="${e(b.l)}">Quelle</a>)`:''}</li>`).join('');
-const b=document.getElementById('hideBtn');
-b.addEventListener('click',()=>{const h=document.body.classList.toggle('hide');b.textContent=h?'Fakten wieder zeigen':'Fakten verdecken zum Üben'});
+const ES={
+T:[
+"Düsseldorf se convierte en fortaleza con una ciudadela en el sur (Pasqualini). Dato añadido, no está en el dosier.",
+"El puerto más antiguo de Düsseldorf, en la actual Hafenstraße.",
+"Abre „Zum Schiffchen“, el restaurante más antiguo de la ciudad.",
+"Llegan los franciscanos bajo el duque Wolfgang Wilhelm; convento en 1661, primera iglesia en 1668.",
+"Casa del actual Instituto Polaco (1684). Los franciscanos fundan la escuela Max (1695).",
+"La nueva iglesia se termina en 1736; primera misa en octubre de 1737.",
+"Carl Theodor eleva la escuela de dibujo de Krahe a Academia de Arte; desde 1782 en el Palais Hontheim.",
+"Se urbaniza el terreno de la fortaleza; se trazan el Carlsplatz y la Bastionstraße.",
+"Secularización: la iglesia pasa a llamarse San Maximiliano y el convento se convierte en liceo.",
+"Fundación de la cervecería Schumacher, Citadellstraße 12.",
+"Clara y Robert Schumann viven en la Bilker Straße 15.",
+"Inauguración de la columna de la Virgen en la Maxplatz.",
+"Derribo de la puerta Berger Tor, último resto de las murallas.",
+"Búnker bajo el Carlsplatz para 5.000 personas.",
+"El Museo Hetjens se traslada al reconstruido Palais Nesselrode.",
+"La Bilker Straße pasa a ser la „Calle del Romanticismo y la Revolución“ (9 de junio)."
+],
+K:["Fortaleza, ciudadela","Primer puerto","Zum Schiffchen","Llegan los franciscanos","Instituto Polaco, escuela Max","Termina la Maxkirche","Academia de Arte","Nace la Carlstadt","Secularización, San Maximiliano","Cervecería Schumacher","Los Schumann, Bilker Str. 15","Columna de la Virgen","Cae el Berger Tor","Búnker del Carlsplatz","Hetjens en el palacio","Romanticismo y Revolución"],
+S:{
+akademie:{t:"Akademiestraße (calle de la Academia)",w:"Salida en la Oficina de Turismo",
+f:["El lado este pertenece al casco antiguo, el oeste a la Carlstadt. Nombre desde 1782; antes Kommissariatsstraße.","1709–1713: construcción de la comisaría de guerra, después Palais Hontheim (Lothar Friedrich von Hontheim; en 1752 vuelve al ducado).","1752: „casa real de arresto y corrección“ en el ala oeste, entrada por la Schulstraße.","1782–1810: Academia de Arte en el palacio. Lambert Krahe la fundó en 1763 como escuela de dibujo; Carl Theodor la elevó a academia en 1777."],
+f2:["En 1810 la Academia se marcha; luego Ministerio del Interior del Gran Ducado de Berg.","Después juzgado y cárcel: en noviembre de 1848 aquí estuvo preso Ferdinand Lassalle.","Capellán de la cárcel 1841–1867: Friedrich Eduard Gerst, llamado „Pastor Jääsch“.","1831: Dammstraße, sobre el dique del antiguo puerto Berger, ya rellenado."],
+m:"Primero caja de guerra, luego Academia de Arte, luego cárcel: una casa, tres vidas.",
+a:"El inspector de la galería Aloys Cornelius, molesto por el ruido de una clase mientras pintaba, agarró al primer alumno y le rompió el tiento en la espalda. El chico era Heinrich Heine.",
+v:"Retrato del joven Heine y un dibujo de un tiento (bastón de pintor) para introducir la anécdota."},
+hafen:{t:"Hafenstraße (calle del Puerto)",w:"A la derecha por la Hafenstraße",
+f:["Hacia 1795 todavía se llamaba Franziskusstraße.","Junto al puerto más antiguo de Düsseldorf (hacia 1620); la dársena se reprodujo hacia 1990.","„Zum Schiffchen“, el restaurante más antiguo de la ciudad, desde 1628. Cerrado desde otoño de 2024, reapertura prevista en 2027.","A la derecha: un paso entre el Museo Hetjens y una casa, con el nombre del Pastor Jääsch."],
+f2:[],
+m:"Donde hoy hay agua en la dársena estaba el primer puerto de la ciudad.",
+a:"El Schiffchen tiene casi 400 años y ahora está vacío: un restaurante en pausa.",
+v:"Plano histórico con la antigua dársena entre el casco antiguo y la ciudadela."},
+maxkirche:{t:"Maxkirche (iglesia de San Maximiliano)",w:"A la izquierda, en la Schulstraße",
+f:["Iglesia de ladrillo de tres naves, no orientada al este, sin crucero, de 48,2 m de largo y 18 m de ancho.","Sobre el portal: San Antonio de Padua y MDCCXXXVI = 1736.","1651: llegan los franciscanos bajo el duque Wolfgang Wilhelm; convento en 1661, primera iglesia en 1668.","Por peligro de derrumbe, nueva iglesia: primera piedra en 1735, terminada en 1736, primera misa en octubre de 1737."],
+f2:["Tras la secularización de 1804, desde 1805 segunda parroquia de la ciudad, consagrada a San Maximiliano y San José, por el príncipe elector Maximiliano IV José. Así se salvó del derribo.","Púlpito de 1737; detrás, Santa Bárbara y San Pedro de Alcántara.","Atril del águila de 1449, traído hacia 1804 de la abadía de Altenberg.","Muy dañada en la guerra, reparada hasta finales de los años 50, restaurada en 1973–1976."],
+m:"San Antonio sobre la puerta, Maximiliano en el nombre: el nombre salvó la iglesia.",
+a:"El atril del águila es más antiguo que la iglesia: es de 1449 y vino de Altenberg.",
+v:"Foto del atril del águila y el año en números romanos para calcularlo juntos."},
+schul:{t:"Schulstraße: Maxhaus y Museo del Cine",w:"Por la Schulstraße hacia el oeste",
+f:["Nombre desde 1807 (calle de la Escuela). El Maxhaus es el antiguo convento franciscano; de 1805 a 1831 fue liceo. Su alumno más famoso: Heine.","Placas recuerdan a Heine y al Pastor Jääsch, que vivía aquí.","Museo del Cine con el cine Black Box desde 1993, 2.200 m² de exposición permanente.","Único museo del cine de Renania del Norte-Westfalia, con la colección de películas del estado federado."],
+f2:["En los restos del muro de la antigua entrada a la cárcel: placa del Pastor Jääsch.","En el patio, una estela y una estrella para Luise Rainer (Düsseldorf, 12.1.1910 – Londres, 30.12.2014).","Formación en 1927–28 en la escuela de teatro de Louise Dumont y Gustav Lindemann; 1928–1931 en el Schauspielhaus.","1935: contrato con MGM; Óscar en 1937 („El gran Ziegfeld“) y 1938 („La buena tierra“)."],
+m:"Luise Rainer: la única actriz alemana con un Óscar, y dos veces seguidas.",
+a:"Tras pelearse con el jefe de MGM, Louis B. Mayer, su carrera en Hollywood terminó en 1938. Vivió 104 años.",
+v:"Cartel de „La buena tierra“ y una foto de Luise Rainer con el Óscar."},
+hetjens:{t:"Palais Nesselrode, Museo Hetjens",w:"De vuelta en la Schulstraße",
+f:["Construido hacia 1685; en 1707 lo compra Maria Alexandra von Nesselrode.","Reformado y ampliado en 1775–1782; después de 1815 municipal, desde 1850 Dirección Real de Policía.","Destruido en la guerra, reconstruido en 1964–1968 por Helmut Hentrich según planos de 1775.","Desde 1969, Museo Hetjens. Hetjens nació en 1830 en la Neusser Straße 6 y murió en 1906 en Aquisgrán."],
+f2:["Aprendiz de guarnicionero; en 1851 a Aquisgrán, en 1860 director técnico de la fábrica de gas, en 1866 se casa con una viuda rica.","Testamento: hereda Düsseldorf, pero debe empezar un museo en un año (150.000 marcos oro, hoy unos 1,1 millones de euros); si no, hereda Colonia.","Inauguración el 9 de mayo de 1909 junto al Kunstpalast; en 1927 parte del Museo de Arte, desde 1969 otra vez independiente.","Heinz Ritzerfeld iba a ser director vitalicio, pero se jubiló en 1953."],
+m:"„Una crónica de la humanidad a través de la cerámica“ (Bernd Hakenjos).",
+a:"Hetjens amenazó con dejarlo todo a Colonia. Düsseldorf se dio prisa.",
+v:"Una foto de una pieza de cerámica especialmente bonita de la colección."},
+citadell:{t:"Citadellstraße (calle de la Ciudadela)",w:"A la derecha por la Citadellstraße",
+f:["1695 Antoniusstraße, hacia 1720 Citadellstraße. Casi todas las casas son de finales del siglo XVII.","Placa en el Maxhaus: aquí nació en 1826 Franz Grashof, ingeniero y director de la asociación de ingenieros VDI.","N.º 7: Instituto Polaco desde 1993, casa de 1684.","N.º 2b: escuela Max, fundada por los franciscanos en 1695; el edificio actual es de 1856, de Anton Schnitzler (también el Puente Dorado del Hofgarten)."],
+f2:["Heine fue a la escuela Max en 1804–1807; entonces todavía se llamaba Harry.","N.º 12: casa fundacional de la cervecería Schumacher; casa de 1695, cervecería de 1838, la más antigua de Düsseldorf.","N.º 14: palacete urbano de Michael Cagnon, 1692–1698 (también la Neanderkirche y el altar mayor de San Lamberto). Inscripción MDCIIC = 1698, renovado en 1979."],
+m:"La Citadellstraße es más antigua que la Carlstadt: casas barrocas de la época de la fortaleza.",
+a:"En el n.º 14 aparece 1698 como MDCIIC, es decir, 1700 menos 2: una abreviatura romana para adivinar.",
+v:"Dejar que los visitantes descifren MDCIIC y mostrar una foto de la casa fundacional de Schumacher."},
+berger:{t:"Berger Tor y Bäckerstraße",w:"Al final de la Citadellstraße, a la izquierda por la Bäckerstraße",
+f:["La puerta Berger Tor existió hasta 1895, último resto de las murallas; junto con la Ratinger Tor, la última de cinco puertas.","Se derribó por el tráfico que se esperaba hacia el sur; hay una marca en el suelo y una placa en el Museo de la Ciudad.","Bäckerstraße (calle de los Panaderos) desde 1807, por la panadería militar de 1762.","Palais Spee: finales del siglo XVII; en 1806 lo compra el conde Carl-Wilhelm von Spee; en 1963 lo compra la ciudad, Museo de la Ciudad."],
+f2:["1977–1991: ampliación hacia el oeste según planos de Niklaus Fritschi (también el Apollo-Theater y el paseo del Rin)."],
+m:"Aquí estaba la última puerta, que tuvo que ceder ante el tráfico.",
+a:"Del Berger Tor hoy solo queda una marca en el suelo.",
+v:"Mostrar una foto o un grabado histórico del Berger Tor en su lugar actual."},
+medici:{t:"Plaza Medici: monumento a Spee y relieve de los Medici",w:"Anna-Maria-Luisa-de-Medici-Platz (nombre desde 1988)",
+f:["Monumento al conde Spee sobre la puerta del jardín: el vicealmirante Maximilian conde von Spee murió el 8.12.1914 cerca de las islas Malvinas, con sus hijos Otto y Heinrich; más de 2.200 muertos.","Descubierto en 1936 por los Düsseldorfer Jonges, obra de Willi Hoselmann. Las esvásticas y la línea nazi se retiraron en 1945.","Relieve de los Medici de 1988, de Pino Alessio (1954–2006), donado por los Düsseldorfer Weiter.","Ana María Luisa de Médici: segunda esposa de Jan Wellem; tras su muerte en 1716 volvió a Florencia, murió en 1743."],
+f2:["Motivo del cuadro „Homenaje a Ana María Luisa“ (1691, Museo de la Ciudad): un brazo ofrece una bandeja con joyas y la corona de Toscana.","El perfil de Jan Wellem sobre un cojín, mirando a la princesa electora.","Marco de vestuario de la Deutsche Oper am Rhein; mandolina, libro y paleta por la música, la literatura y el arte.","Florencia heredó sus bienes; hoy gran parte de las colecciones de los Uffizi y el Palazzo Pitti."],
+m:"El conde von Spee no tenía nada que ver con Düsseldorf; solo su bisabuelo compró el palacio.",
+a:"La princesa electora legó sus tesoros a Florencia. Quien visita hoy los Uffizi ve parte de la herencia de los Médici.",
+v:"Poner el cuadro „Homenaje a Ana María Luisa“ al lado del relieve."},
+maxplatz:{t:"Orangeriestraße y Maxplatz",w:"Seguimos hasta la Maxplatz",
+f:["La Orangeriestraße recibe su nombre hacia 1800 por el invernadero de naranjos de 1694–1707, para limones y naranjas amargas.","Columna de la Virgen inaugurada en 1872, tras el dogma de la Inmaculada Concepción (1854); asociación desde 1859.","Primero se pensó en la Grabbeplatz, pero el gobierno prusiano se negó.","Inscripción: „Sancta Maria sine labe concepta, ora pro nobis“."],
+f2:["En el pedestal, los profetas Jeremías, Daniel, Isaías y Ezequiel.","En el capitel, hombre, águila, toro y león por los cuatro evangelistas; los originales están en el claustro de la Maxkirche, copias de 1965.","Modelo de Anton Josef Reiss (1835–1900), ejecución de Gottfried Renn (1818–1900)."],
+m:"La columna de la Virgen es el único monumento religioso del siglo XIX en Düsseldorf.",
+a:"Los prusianos no querían la columna católica en la Grabbeplatz, así que acabó en la Carlstadt.",
+v:"Primer plano de los símbolos de los evangelistas: que los visitantes adivinen quién es quién."},
+bastion:{t:"Poststraße y Bastionstraße",w:"Por la Poststraße hacia el sur, a la izquierda por la Bastionstraße",
+f:["Poststraße (calle de Correos) desde 1831, antes Düsselstraße. La oficina de correos de la familia Maurenbrecher llegó aquí en 1790.","Bastionstraße desde 1787, por el bastión Diemantstein, hoy jardín del Museo de la Ciudad.","N.º 17 (hacia 1820): Virgen de la Gracia de Bert Gerresheim, 2004, para la familia Hinkel.","N.º 19: „Versinke Würfel, tauch auf“ (Húndete, cubo, y vuelve a salir) de Günther Zins, 2003."],
+f2:["En el pedestal de la Virgen, el logotipo de la panadería Hinkel: un pollito con un pretzel."],
+m:"El bastión dio nombre a la calle; la panadería, el pollito a la Virgen.",
+a:"Hinkel significa pollito, por eso la Virgen lleva en el pedestal un pollito con un pretzel.",
+v:"Foto de detalle del pedestal con el pollito, que si no pasa desapercibido."},
+bilksued:{t:"Bilker Straße, parte sur",w:"A la izquierda por la Bilker Straße",
+f:["Nombre desde 1807, por Bilk (incorporado a la ciudad en 1384).","N.º 30, Palais Eynatten, hacia 1800; primero Charlotte von Goltstein, luego Franz Anton von Eynatten (1801–1859). Escudo sobre la puerta.","Hasta los años 70, restaurante „Orangerie“.","N.º 21: Wilhelm Herchenbach (1818–1889), profesor en la escuela Max; en 1849 abrió su propia escuela privada."],
+f2:["Herchenbach dio clase en 1852–1854 a Estefanía de Hohenzollern, futura reina de Portugal.","También enseñaba a los hijos de los Schumann durante las giras de conciertos; ciudadano de honor, tumba en el Nordfriedhof."],
+m:"Herchenbach: profesor de una futura reina y de los hijos de los Schumann.",
+a:"Los Eynatten venían de un pueblo que hoy está en Bélgica.",
+v:"Mostrar en grande el escudo de los Eynatten."},
+romantik:{t:"Calle del Romanticismo y la Revolución",w:"Bilker Straße, al norte de la Bastionstraße",
+f:["N.º 18 (hacia 1800): en 1822, primera escuela de música de Düsseldorf, la escuela de canto de Hermann Süs.","N.º 15, Casa Schumann: los Schumann vivieron aquí en 1852–1854; es la única casa de la familia que se conserva. Primera placa en 1908, medallón según Ernst Rietschel (1846).","N.º 14: Louise Hensel vivió aquí en 1819–1822; relieve con su canción de cuna.","Instituto Heine, fundado en 1970: archivo, biblioteca y museo „Romanticismo y Revolución“."],
+f2:["Palais Wittgenstein (7–9): desde 1790 para el comerciante de vinos Huyssen; en 1807 pasa a Kylmann; 1872–1876, el príncipe de Sayn-Wittgenstein.","Portón de Paul Bogus para la exposición de 1902, comprado por 600 marcos oro.","Incendiado en 1943, de la ciudad desde 1953, restaurado en 1974–1976.","Sala de música de cámara (234 plazas), teatro de marionetas (90 plazas, desde 1956), Institut français (1950)."],
+m:"Romanticismo = Schumann; Revolución = el pensamiento de Heine, no las barricadas.",
+a:"El príncipe solo vivió aquí cuatro años y aun así el palacio lleva su nombre hasta hoy.",
+v:"Poner 20 segundos de Schumann y después una cita de Heine sobre la libertad."},
+carlsplatz:{t:"Carlsplatz",w:"Final",
+f:["Trazada en 1787 y llamada así por Carl Theodor; rellenada en 1797, plaza de armas.","Mercado semanal desde 1910, el mercado más antiguo de Düsseldorf que sigue funcionando.","Grafías: Carlsplatz, Carl-Platz, Carlplatz, Karlsplatz, Karl-Platz; desde 2001 oficialmente Carlsplatz.","Búnker de 1942 para 5.000 personas."],
+f2:["Fuente de 1958 según Ferdinand Heseding; torre de ventilación con el sombrero del príncipe elector; Josué y Caleb llevan uvas.","Teatro Karlplatz 1927–1964 (555 plazas, Carlsplatz 18).","Cine búnker „Kurbelkiste“ 1950–1968, telón con manivela.","Protegidos como monumento: Carlsplatz 3 (1790), 4, 6 y 6b. En el n.º 19 todavía pone „Karl-Platz“."],
+m:"Bajo el mercado, el búnker; sobre el mercado, la vida.",
+a:"La última película de la Kurbelkiste en 1968 fue una película naturista británica: „Vivían como en el paraíso“.",
+v:"Foto del antiguo rótulo „Karl-Platz“ en el n.º 19 y un juego de adivinar la grafía correcta."}
+},
+Z:{akademie:["Comisaría de guerra","Casa de arresto","Escuela de dibujo de Krahe","Academia de Arte","Academia en el palacio","Dammstraße","Lassalle preso"],
+hafen:["Puerto más antiguo","Zum Schiffchen","Franziskusstraße","Dársena reproducida","Restaurante vacío","Reapertura prevista"],
+maxkirche:["Atril del águila","Llegan los franciscanos","Convento terminado","Primera iglesia","Nueva iglesia","Primera misa","San Maximiliano","Restauración"],
+schul:["Nombre Schulstraße","Liceo en el convento","Nace Luise Rainer","Dos Óscar","Museo del Cine","Muere Rainer"],
+hetjens:["Se construye el palacio","Compra de Nesselrode","Reforma","Dirección de Policía","Muere Hetjens","Abre el museo","Reconstrucción","Hetjens en el palacio"],
+citadell:["Casa Instituto Polaco","Casa n.º 14, Cagnon","Antoniusstraße, escuela Max","Citadellstraße","Heine en la escuela Max","Nace Grashof","Cervecería Schumacher","Nuevo edificio escuela Max"],
+berger:["Palais Spee","Panadería militar","Compra del conde Spee","Nombre Bäckerstraße","Cae el Berger Tor","Museo de la Ciudad","Ampliación"],
+medici:["Cuadro del homenaje","Muere Jan Wellem","Muere la princesa electora","Batalla de las Malvinas","Monumento a Spee","Relieve y nombre de la plaza"],
+maxplatz:["Invernadero de naranjos","Dogma","Asociación de la columna","Inauguración","Copias de los evangelistas"],
+bastion:["Bastionstraße","Oficina de correos","Casa n.º 17","Nombre Poststraße","Cubo de Zins","Virgen de Gerresheim"],
+bilksued:["Bilk se incorpora","Palais Eynatten","Nombre Bilker Straße","Herchenbach profesor","Escuela privada propia","Princesa Estefanía","Restaurante Orangerie"],
+romantik:["Palais Wittgenstein","Louise Hensel","Primera escuela de música","Los Schumann","Príncipe Wittgenstein","Portón de Bogus","Instituto Heine","Rótulo de la calle"],
+carlsplatz:["Se traza la plaza","Plaza de armas","Mercado semanal","Teatro Karlplatz","Búnker","Kurbelkiste","Fuente","Otra vez con C"]},
+V:[
+["Superposición en el tiempo","Plano de la fortaleza con ciudadela, puerto y bastiones sobre el plano actual. Mejor ya en la Hafenstraße."],
+["Números romanos","MDCCXXXVI en la Maxkirche y MDCIIC en la Citadellstraße 14: que los visitantes calculen."],
+["Galería de retratos","Carl Theodor, Jan Wellem y Ana María Luisa, Heine, Clara y Robert Schumann, Luise Rainer: una imagen por persona."],
+["Antes y después","Palais Nesselrode y Palais Wittgenstein destruidos y hoy."],
+["Audición","Schumann delante de la Bilker Straße 15, la canción de cuna „Müde bin ich“ delante del n.º 14."],
+["Juego de grafías","En el Carlsplatz mostrar las cinco grafías antiguas y adivinar cuál vale hoy."]
+],
+O:[
+["Museo Schumann","Dosier: „desde 2025“. Ciudad de Düsseldorf: inauguración del 1 al 3 de diciembre de 2023."],
+["Años de los Schumann","Dosier: 1852–1854. Ciudad de Düsseldorf: 1852–1855."],
+["Heine en la escuela Max","Dosier: escuela Max 1804–1807, liceo (Maxhaus) después. Revierpassagen: liceo 1807–1814."],
+["Números del Instituto Heine","Dosier: Bilker Straße 10–12. Visit Düsseldorf: 12–14."],
+["Secularización","Dosier: 1804, cambio de nombre desde 1805. Otras fuentes hablan de 1803."]
+],
+CAP:{"intro":["El príncipe elector Carl Theodor, pintado por Pompeo Batoni, 1775"],
+"akademie":["Lambert Krahe, fundador de la escuela de dibujo, hacia 1780","Así pudo ser: el incidente del tiento en la sala de dibujo (ilustración)"],
+"hafen":["Así pudo ser el antiguo puerto hacia 1700 (ilustración)"],
+"maxkirche":["Portal de la Maxkirche, foto de 1909"],
+"schul":["Luise Rainer, hacia 1937"],
+"hetjens":["Palais Nesselrode en la Schulstraße, hacia 1910","Laurenz Heinrich Hetjens, 1865"],
+"citadell":["Citadellstraße, mesón „Im Sonnenaufgang“, antes de 1911"],
+"berger":["La puerta Berger Tor hacia 1890, poco antes del derribo"],
+"medici":["Ana María Luisa de Médici, pintada por Jan Frans van Douven, 1699","El vicealmirante Maximilian conde von Spee, 1914"],
+"maxplatz":["La columna de la Virgen en la Maxplatz, 2012"],
+"bastion":["Así pudo ser el lado sur de la fortaleza hacia 1790 (ilustración)"],
+"bilksued":["Wilhelm Herchenbach"],
+"romantik":["Robert y Clara Schumann, daguerrotipo de 1850","Heinrich Heine, pintado por Moritz Daniel Oppenheim, 1831"],
+"carlsplatz":["La pirámide de Joseph Erb para la fiesta francesa de Año Nuevo en el Karlplatz, 1797"]},
+UI:{h4:["Datos clave","Contexto","Anécdota","Mostrar en el iPad"],pics:"Ver imágenes",up:"↑ Arriba",src:"Fuente",hide:"Tapar datos para practicar",show:"Mostrar datos otra vez",
+nav:[["zeit","Cronología"],["intro","El barrio"],["visual","Visualizaciones"],["offen","Diferencias"],["nachweis","Créditos"]],
+search:"Buscar en esta página…",hits:n=>n?`${n} coincidencia${n>1?'s':''}`:"Sin resultados",title:"Aprender el recorrido por la Carlstadt"}
+};
+const ESH={
+h1:"La Carlstadt: fortaleza, franciscanos, Romanticismo",
+lead:"Guion de estudio según el concepto de visita de Dietmar Schönhoff (octubre de 2026). 90 minutos desde la Oficina de Turismo hasta el Carlsplatz. En cada parada: datos clave, contexto, frase para recordar, anécdota y qué mostrar en el iPad.",
+kf1:"Carl Theodor permite urbanizar",kf2:"el barrio más pequeño, 2.207 habitantes",kf3:"13 paradas",kf2b:"45 ha",kf3b:"90 min",
+sk:"Croquis, sin escala",
+h_zeit:"La Carlstadt en una línea del tiempo",sum:"Con explicaciones",
+h_intro:"Al principio: el barrio",
+box1:'<h4>Nombre</h4><ul><li tabindex="0">El príncipe elector Carl Theodor (1724–1799), desde el 31.12.1742 como Carlos IV príncipe elector del Palatinado y duque de Jülich-Berg.</li><li tabindex="0">Desde el 30.12.1777, como Carlos II, también príncipe elector de Baviera; la corte se traslada de Mannheim a Múnich.</li><li tabindex="0">1787: permiso para urbanizar el terreno de la fortaleza „Auf der Zitadelle“.</li><li tabindex="0">Desde 2001, oficialmente otra vez con C.</li></ul>',
+box2:'<h4>Cifras</h4><ul><li tabindex="0">45 ha, el barrio más pequeño; 2.207 habitantes (31.12.2025).</li><li tabindex="0">Comparación: Hafen solo tiene 408 habitantes, pero con 375 ha es más de 8 veces mayor.</li><li tabindex="0">Una escuela primaria (Citadellstraße) y dos guarderías.</li><li tabindex="0">Unas 25 galerías y 12 tiendas de antigüedades.</li></ul>',
+box3:'<h4>Límites</h4><ul><li tabindex="0">Oeste: Akademie-, Hafen- y Schulstraße; después, el Rin.</li><li tabindex="0">Este: Kasernenstraße. Sur: Haroldstraße.</li><li tabindex="0">Norte: Grabenstraße, norte del Carlsplatz, Bergerstraße, Hafenstraße.</li></ul>',
+box4:'<h4>Institutos y museos</h4><ul><li tabindex="0">Instituto Heine, Instituto Polaco, Institut français.</li><li tabindex="0">Hetjens, Museo del Cine, Casa Schumann, Museo de la Ciudad, Teatro de Marionetas. Todos están en la ruta.</li></ul>',
+h_st:"Las paradas",h_vis:"Visualizaciones durante la visita",
+h_off:"El dosier comparado con otras fuentes",off_p:"Aquí el dosier no coincide con otras fuentes. En la visita, formularlo con prudencia.",
+h_nach:"Créditos de las imágenes",
+foot:"Estado: 13.12.2026. Base: „Führung durch die Carlstadt“, © Dietmar Schönhoff, octubre de 2026. Los datos añadidos del Archivo Municipal, la ciudad de Düsseldorf, KuLaDig y el portal Schumann están marcados. Los esquemas (Spicker) solo existen en la versión alemana."
+};
+
+const DEUI={h4:["Kernfakten","Hintergrund","Anekdote","Auf dem iPad zeigen"],pics:"Bilder zeigen",up:"↑ Nach oben",src:"Quelle",hide:"Fakten verdecken zum Üben",show:"Fakten wieder zeigen",
+nav:[["zeit","Zeitleiste"],["intro","Stadtteil"],["visual","Visualisierungen"],["offen","Abweichungen"],["nachweis","Bildnachweise"]],
+search:"Auf dieser Seite suchen…",hits:n=>n?`${n} Treffer`:"Keine Treffer",title:document.title};
+const qES=q=>q.replace('KI-generiert (GPT Image 2 über Higgsfield), kein historisches Dokument','Generada por IA (GPT Image 2 en Higgsfield), no es un documento histórico').replace('unbekannt','autor desconocido').replace('gemeinfrei','dominio público');
+const imgs=(k,es)=>{if(!B[k])return[];if(!es)return B[k];const r=B[k].filter(b=>!/^Spicker/.test(b.cap));return r.map((b,i)=>({...b,cap:(ES.CAP[k]||[])[i]||b.cap,q:qES(b.q)}))};
+let LANG='de';
+const dES=x=>x.replace(/^um /,'hacia ').replace('Ende 17. Jh.','finales s. XVII').replace('1970er','años 70');
+const galL=(k,U)=>{const a=imgs(k,LANG==='es');return a.length?`<details class="bilder"><summary>${U.pics} (${a.length})</summary><div class="gal">${a.map(b=>`<figure><img loading="lazy" src="${e(b.src)}" alt="${e(b.cap)}"><figcaption>${e(b.cap)}<small>${e(b.q)}</small></figcaption></figure>`).join('')}</div></details>`:''};
+const hb=document.getElementById('hideBtn');
+function render(lang){
+LANG=lang;const es=lang==='es',U=es?ES.UI:DEUI;
+document.documentElement.lang=lang;document.title=U.title;
+document.querySelectorAll('[data-i18n]').forEach(el=>{if(el.dataset.de===undefined)el.dataset.de=el.innerHTML;const k=el.dataset.i18n;el.innerHTML=es&&ESH[k]!==undefined?ESH[k]:el.dataset.de});
+const t=es?ES.T:T.map(r=>r[1]),k=es?ES.K:K;
+document.getElementById('zs').innerHTML=zs(T.map((r,i)=>[es?dES(r[0]):r[0],k[i]]));
+document.getElementById('time').innerHTML=T.map((r,i)=>`<div class="trow"><b>${e(es?dES(r[0]):r[0])}</b><span>${e(t[i])}</span></div>`).join('');
+const SL=S.map(s=>es?{...s,...ES.S[s.id]}:s);
+document.getElementById('list').innerHTML=SL.map((s,i)=>{const z=Z[s.id]?Z[s.id].map((x,j)=>[es?dES(x[0]):x[0],es?ES.Z[s.id][j]:x[1]]):null;return `<article class="st" id="${s.id}"><div class="num">${i+1}</div><div><h3>${e(s.t)}</h3><div class="where">${e(s.w)}</div>${z?`<div class="zs">${zs(z)}</div>`:''}<div class="cols"><div class="box"><h4>${U.h4[0]}</h4><ul>${li(s.f)}</ul></div>${s.f2.length?`<div class="box"><h4>${U.h4[1]}</h4><ul>${li(s.f2)}</ul></div>`:''}<div class="box"><h4>${U.h4[2]}</h4><p style="margin:0">${e(s.a)}</p></div><div class="box"><h4>${U.h4[3]}</h4><p style="margin:0">${e(s.v)}</p></div></div><p class="merk">${e(s.m)}</p>${galL(s.id,U)}<p class="up"><a href="#top">${U.up}</a></p></div></article>`}).join('');
+document.getElementById('vis').innerHTML=(es?ES.V:V).map(v=>`<div class="box"><h4>${e(v[0])}</h4><p style="margin:0">${e(v[1])}</p></div>`).join('');
+document.getElementById('open').innerHTML=(es?ES.O:O).map(o=>`<div class="warn"><b>${e(o[0])}</b> ${e(o[1])}</div>`).join('');
+const n=U.nav;
+document.getElementById('nav').innerHTML=[n[0],n[1],...SL.map((s,i)=>[s.id,(i+1)+" "+s.t.split(':')[0].split(',')[0].split(' (')[0]]),n[2],n[3],n[4]].map(x=>`<a href="#${x[0]}">${e(x[1])}</a>`).join('');
+document.getElementById('bild-intro').innerHTML=galL('intro',U);
+document.getElementById('nach').innerHTML=Object.keys(B).flatMap(k=>imgs(k,es)).map(b=>`<li>${e(b.cap)}: ${e(b.q)}${b.l?` (<a href="${e(b.l)}">${U.src}</a>)`:''}</li>`).join('');
+hb.textContent=document.body.classList.contains('hide')?U.show:U.hide;
+const q=document.getElementById('q');q.placeholder=U.search;q.setAttribute('aria-label',U.search);
+document.getElementById('l-de').setAttribute('aria-pressed',String(!es));document.getElementById('l-es').setAttribute('aria-pressed',String(es));
+search();
+}
+hb.addEventListener('click',()=>{const h=document.body.classList.toggle('hide');const U=LANG==='es'?ES.UI:DEUI;hb.textContent=h?U.show:U.hide});
+const norm=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ß/g,'ss');
+function search(){
+const raw=document.getElementById('q').value.trim(),q=norm(raw),U=LANG==='es'?ES.UI:DEUI,hit=document.getElementById('hits');
+document.querySelectorAll('details[data-auto]').forEach(d=>{d.open=false;delete d.dataset.auto});
+const arts=[...document.querySelectorAll('article.st')],secs=['zeit','intro','visual','offen','nachweis'].map(id=>document.getElementById(id));
+if(q.length<2){arts.concat(secs).forEach(x=>x.classList.remove('hidden'));document.getElementById('stationen').classList.remove('hidden');hit.textContent='';return}
+let c=0;
+const m=x=>{const ok=norm(x.textContent).includes(q);x.classList.toggle('hidden',!ok);if(ok){c++;x.querySelectorAll('details:not([open])').forEach(d=>{if(norm(d.textContent).includes(q)){d.open=true;d.dataset.auto=1}})}return ok};
+let any=false;arts.forEach(a=>{if(m(a))any=true});
+document.getElementById('stationen').classList.toggle('hidden',!any);
+secs.forEach(m);
+hit.textContent=U.hits(c);
+}
+const qi=document.getElementById('q');
+qi.addEventListener('input',search);
+qi.addEventListener('keydown',ev=>{if(ev.key==='Enter'){const f=document.querySelector('main article.st:not(.hidden), main section:not(.hidden) article.st:not(.hidden)')||document.querySelector('main section:not(.hidden), #nachweis:not(.hidden)');if(f)f.scrollIntoView({behavior:'smooth',block:'start'})}});
+const setLang=l=>{try{localStorage.setItem('carlstadt-lang',l)}catch(_){}const u=new URL(location.href);if(l==='es')u.searchParams.set('lang','es');else u.searchParams.delete('lang');history.replaceState(null,'',u);render(l)};
+document.getElementById('l-de').addEventListener('click',()=>setLang('de'));
+document.getElementById('l-es').addEventListener('click',()=>setLang('es'));
+let start='de';try{const p=new URLSearchParams(location.search).get('lang');start=p==='es'||p==='de'?p:(localStorage.getItem('carlstadt-lang')==='es'?'es':'de')}catch(_){}
+render(start);
+
 }
 </script>
 </body>
